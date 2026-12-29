@@ -162,6 +162,20 @@ npm run tauri build -- --bundles nsis
 
 ---
 
+## شكر وتقدير
+
+شكراً للمشاريع مفتوحة المصدر التي استعنا بها كمراجع وأفكار في التطوير الأولي:
+
+- **[YouClipper](https://github.com/Abhijit-Jha/youclipper)** — MIT — مرجع لفكرة قصّ مقاطع الفيديو.
+- **[ytDownloader](https://github.com/aandrew-me/ytDownloader)** — GPL-3.0 — مرجع لتجربة واجهة التحميل.
+- **[FreeTube](https://github.com/FreeTubeApp/FreeTube)** — AGPL-3.0 — مرجع لتجربة المشغّل (استُخدم منه `ytplayer` في التطوير الأولي).
+- **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** — Unlicense — محرّك التنزيل.
+- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)** — LGPL/GPL — الدمج والتحويل.
+
+الكود الحالي (Tauri 2 · Rust · TypeScript) مكتوب من جديد بشكل مستقل. التفاصيل في [CREDITS.md](CREDITS.md).
+
+---
+
 ## الترخيص والحقوق
 
 © 2026 **Drikon**. مرخَّص تحت **[MIT License](LICENSE)**.
@@ -195,6 +209,8 @@ npm run tauri build -- --bundles nsis
 ```
 
 **Requirements:** Node.js 20+, Rust (stable, MSVC), Visual Studio Build Tools, WebView2.
+
+**Acknowledgments:** thanks to [YouClipper](https://github.com/Abhijit-Jha/youclipper) (MIT), [ytDownloader](https://github.com/aandrew-me/ytDownloader) (GPL-3.0), and [FreeTube](https://github.com/FreeTubeApp/FreeTube) (AGPL-3.0) as early-development references, plus [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and [FFmpeg](https://github.com/FFmpeg/FFmpeg) as engines. See [CREDITS.md](CREDITS.md).
 
 **License:** [MIT](LICENSE) — free for everyone, including commercial use. Keep the copyright notice.
 
