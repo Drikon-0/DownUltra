@@ -1,0 +1,52 @@
+/* منزلق الصوت في الإعدادات (طلب المالك 2026-11-06) — ملف مستقل لأن panels.css
+   على حدّ الأسطر (AGENTS.md §3). برتقالي الهوية على مسار داكن. */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.range-row input[type="range"] {
+  flex: 1;
+  width: auto;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.range-row input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  background: var(--border-secondary);
+  border-radius: 3px;
+}
+
+.range-row input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent, #ff5338);
+  border: 2px solid var(--bg-primary);
+  transition: transform 140ms ease;
+}
+
+.range-row input[type="range"]:hover::-webkit-slider-thumb,
+.range-row input[type="range"]:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.range-row input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.range-num {
+  min-width: 3.2em;
+  text-align: end;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════════════════════
+   تبويب قوائم التشغيل — قائمة المقاطع المحلية.
+   الهوية: أسطح اللوحة + خطّ برتقالي على الصف الحالي (لا ألوان مخترعة).
+   ═══════════════════════════════════════════════════════════════ */
+
+.pl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.pl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex: none;
+}
+
+.pl-head h1 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-xs);
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--riso-slab) 45%, transparent);
+}
+
+.pl-head .page-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.pl-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex: none;
+}
+
+/* ── شريط العدّاد: عدد المقاطع + تلميح السحب ── */
+.pl-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex: none;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.pl-count {
+  color: var(--text-secondary);
+}
+
+.pl-tip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── القائمة: صفوف بطاقات الطابور نفسها ── */
+.pl-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 2px 6px;
+}
+
+.pl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
+  border: 1.5px solid var(--border-primary);
+  border-inline-start: 3px solid var(--border-secondary);
+  border-radius: 2px;
+  cursor: pointer;
+  flex: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.pl-row:hover {
+  background: color-mix(in srgb, var(--bg-secondary) 70%, var(--bg-tertiary));
+  border-color: var(--border-secondary);
+}
+
+.pl-row.current {
+  border-inline-start-color: var(--riso-paper);
+  background: color-mix(in srgb, var(--riso-paper) 9%, var(--bg-secondary));
+}
+
+.pl-row:active {
+  transform: translateY(1px);
+}
+
+.pl-idx {
+  flex: none;
+  width: 22px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.pl-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.pl-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pl-badge-play {
+  display: inline-flex;
+}
+
+.pl-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.pl-bars i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: var(--riso-paper);
+  border-radius: 1px;
+  animation: pl-eq 0.9s ease-in-out infinite alternate;
+}
+
+.pl-bars i:nth-child(2) {
+  animation-delay: 0.18s;
+  background: var(--riso-slab);
+}
+
+.pl-bars i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes pl-eq {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 12px;
+  }
+}
+
+.pl-row.current .pl-badge {
+  color: var(--riso-paper);
+}
+
+.pl-row[data-playing="1"] .pl-badge-play {
+  display: none;
+}
+
+.pl-row[data-playing="1"] .pl-bars {
+  display: inline-flex;
+}
+
+.pl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pl-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* وسم المصدر: رابط يُشغَّل بالبثّ أو ملف على القرص */
+.pl-kind {
+  padding: 1px 5px;
+  border-radius: 2px;
+  border: 1px solid var(--border-secondary);
+  font-size: 0.58rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.pl-kind.online {
+  color: var(--brand-ultra);
+  border-color: color-mix(in srgb, var(--brand-ultra) 45%, transparent);
+  background: color-mix(in srgb, var(--brand-ultra) 10%, transparent);
+}
+
+.pl-kind.local {
+  color: var(--riso-paper);
+  border-color: color-mix(in srgb, var(--riso-paper) 45%, transparent);
+  background: color-mix(in srgb, var(--riso-paper) 10%, transparent);
+}
+
+.pl-del {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  opacity: 0.55;
+  transition:
+    opacity var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.pl-del:hover {
+  opacity: 1;
+  color: var(--accent-error);
+  background: color-mix(in srgb, var(--accent-error) 14%, transparent);
+}
+
+/* ── الحالة الفارغة: دعوة لإضافة أول مقطع ── */
+.pl-empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 28px;
+  text-align: center;
+  border: 1.5px dashed var(--border-secondary);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
+  max-width: 440px;
+}
+
+.pl-empty-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--riso-paper) 16%, transparent);
+  color: var(--riso-paper);
+}
+
+.pl-empty-ico svg {
+  width: 26px;
+  height: 26px;
+}
+
+.pl-empty-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.pl-empty-hint {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 340px;
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-bars i {
+    animation: none;
+  }
+}
+
+/* ── سطر التنبيه داخل الشريط (نجاح/خطأ) ── */
+.pl-note {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  color: var(--riso-paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-note[hidden] {
+  display: none;
+}
+
+.pl-note[data-err="1"] {
+  color: var(--accent-error);
+}
+

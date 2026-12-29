@@ -1,0 +1,136 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — مفاتيح غليتش الريزوغراف (افُصِلت من hero.css — PLAN §9)
+   حركة بلا سلوك: المُرسِم في hero.css (.hero-lock-wrap / .hero-lock::after).
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* انفجار انزياح الأحبار: نسخة برتقالية + نسخة سماوية تتراجعان إلى الصفر */
+@keyframes riso-plate-glitch {
+  0% {
+    filter:
+      drop-shadow(-12px -3px 0 var(--riso-field))
+      drop-shadow(12px 3px 0 var(--riso-slab));
+    transform: translate(-7px, 2px) skewX(-6deg);
+  }
+  8% {
+    filter:
+      drop-shadow(9px 2px 0 var(--riso-slab))
+      drop-shadow(-9px -2px 0 var(--riso-ink));
+    transform: translate(6px, -2px) skewX(5deg);
+  }
+  16% {
+    filter:
+      drop-shadow(-4px 0 0 var(--riso-ink))
+      drop-shadow(4px 0 0 var(--riso-field));
+    transform: translate(-3px, 1px) skewX(-2deg);
+  }
+  26% {
+    filter: drop-shadow(1px 0 0 var(--riso-slab));
+    transform: translate(1px, 0);
+  }
+  34% {
+    filter:
+      drop-shadow(7px -2px 0 var(--riso-field))
+      drop-shadow(-7px 2px 0 var(--brand-down));
+    transform: translate(4px, -1px) skewX(3deg);
+  }
+  46% {
+    filter:
+      drop-shadow(-2px 1px 0 var(--riso-slab))
+      drop-shadow(2px -1px 0 var(--riso-ink));
+    transform: translate(-2px, 0);
+  }
+  54% {
+    filter: none;
+    transform: none;
+  }
+  62% {
+    filter:
+      drop-shadow(3px 0 0 var(--brand-ultra))
+      drop-shadow(-3px 0 0 var(--riso-paper));
+    transform: translate(2px, 0);
+  }
+  74% {
+    filter:
+      drop-shadow(-1px 0 0 var(--riso-field))
+      drop-shadow(1px 0 0 var(--riso-slab));
+    transform: translate(-1px, 0);
+  }
+  86% {
+    filter: none;
+    transform: none;
+  }
+  92% {
+    filter:
+      drop-shadow(1px 0 0 var(--riso-slab))
+      drop-shadow(-1px 0 0 var(--brand-down));
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes riso-slice-glitch {
+  0% {
+    opacity: 0.95;
+    background-color: var(--riso-paper);
+    clip-path: inset(24% 0 68% 0);
+    transform: translateX(-20px);
+  }
+  8% {
+    opacity: 0.9;
+    background-color: var(--riso-slab);
+    clip-path: inset(62% 0 32% 0);
+    transform: translateX(16px);
+  }
+  16% {
+    opacity: 0.85;
+    background-color: var(--riso-field);
+    clip-path: inset(10% 0 84% 0);
+    transform: translateX(-12px);
+  }
+  26% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.9;
+    background-color: var(--brand-down);
+    clip-path: inset(46% 0 48% 0);
+    transform: translateX(11px);
+  }
+  46% {
+    opacity: 0.7;
+    background-color: var(--riso-slab);
+    clip-path: inset(76% 0 18% 0);
+    transform: translateX(-7px);
+  }
+  54% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.6;
+    background-color: var(--riso-paper);
+    clip-path: inset(34% 0 60% 0);
+    transform: translateX(5px);
+  }
+  74% {
+    opacity: 0.4;
+    background-color: var(--brand-ultra);
+    clip-path: inset(56% 0 38% 0);
+    transform: translateX(-3px);
+  }
+  86% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.35;
+    background-color: var(--riso-field);
+    clip-path: inset(40% 0 55% 0);
+    transform: translateX(2px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

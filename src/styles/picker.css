@@ -1,0 +1,395 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — نافذة الاختيار المنبثقة (معاينة + قصّ + قائمة + تحميل)
+   ⚠️ مُفكَّك من windows.css بحدود الأسطر (PLAN §9): نقل بلا تغيير سلوك —
+   نفس القواعد، ونافذة التحميل المنبثقة بقيت في windows.css.
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+/* ═══ نافذة الاختيار المنبثقة (الصق ← خيارات + معاينة حية + قصّ) ═══
+   940×680: مسرح فيديو حيّ + لوح جودات/قصّ/مقاطع + تذييل تحميل. */
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 16px 18px;
+  background: var(--bg-primary);
+}
+
+.pick-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pick-head .dl-head {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* ── جسم النافذة (طلب المالك 2026-10-30): الفيديو **يساراً** لا في المنتصف،
+   وقائمة التشغيل يميناً بمصغّراتها وتمريرها — الاتجاه الفيزيائي ثابت
+   في اللغتين، وداخليّ كل عمود يعود لاتجاه لغته. ── */
+.pick-body {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* العمود الثاني يظهر فقط مع قائمة تشغيل — بلا مساحة ميتة لفيديو واحد */
+.pick-body.has-rail {
+  grid-template-columns: minmax(0, 1fr) 276px;
+}
+
+html[dir="rtl"] .pick-main,
+html[dir="rtl"] .pick-rail {
+  direction: rtl;
+}
+
+.pick-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* الشريط الجانبي: مقصور بارتفاعه فيتمرّر داخله ولا يدفع النافذة */
+.pick-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-height: min(60vh, 520px);
+}
+
+@media (max-width: 760px) {
+  .pick-body.has-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.pick-subs {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ── سطر مكان الحفظ (نمط IDM: Save to يُقرأ ويُغيَّر قبل التحميل) ── */
+.pick-save {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+}
+
+/* زر المجلد: يفتح حوار نظام لاختيار مكان الحفظ (طلب المالك 2026-10-30) */
+.save-browse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  /* بلا أي تأثير عند المرور: يبقى كما هو (طلب المالك 2026-11-07) */
+}
+
+.save-browse svg {
+  width: 18px;
+  height: 18px;
+}
+
+.save-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 6px 10px;
+}
+
+.pick-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* صنوف القائمة تتمرّر داخل الشريط الجانبي */
+.pick-clips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+/* ترويسة اللوحة: العنوان + العدّاد + زر تحديد الكل/الإلغاء */
+.pick-clips-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pick-clips-head [data-sel-count] {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* زر تحديد الكل: أيقونة صندوق بحالة (ممتلئ/شرطة/فارغ) بدل نص — نقرته تتبع
+   التحديد الحالي، والنص في التلميح وحده (طلب المالك 2026-11-01). */
+.pick-selall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.pick-selall:hover {
+  color: var(--text-primary);
+  border-color: var(--border-secondary);
+}
+
+.pick-selall svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* صندوق التحديد قبل التحميل (طلب المالك) */
+.pick-chk {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent-action);
+  cursor: pointer;
+}
+
+/* زر قوائم التشغيل أمام كل مقطع: + للإضافة ↔ ✓ للموجود (نفس الزر يلغي) */
+.pick-pl {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.pick-pl:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.pick-pl.on {
+  color: var(--accent-success);
+  border-color: color-mix(in srgb, var(--accent-success) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-success) 12%, transparent);
+}
+
+.pick-pl:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.pick-pl svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* زر الترويسة: أكبر قليلاً لأنه للهدف المعروض كله */
+.pick-pl-top {
+  width: 34px;
+  height: 34px;
+  margin-inline-start: auto;
+}
+
+.pick-pl-top svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pick-clip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  text-align: start;
+  font-size: 0.78rem;
+  transition: border-color var(--transition-fast);
+}
+
+/* مصغّر مصغّر داخل الصف (يصل data-URL عبر النواة عند الظهور) */
+.pl-thumb {
+  flex: none;
+  width: 58px;
+  height: 33px;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+}
+
+.pl-thumb-ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.pl-thumb-ph svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pl-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pick-clip .pl-idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.pick-clip .pl-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+/* سطر بيانات تحت العنوان: رقم المقطع + مدّته */
+.pl-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.pl-meta .pl-dur {
+  margin-inline-start: auto;
+}
+
+/* شارة قصّ محفوظ لهذا المقطع من القائمة (طلب المالك 2026-11-02) */
+.pl-meta .pl-cut { display: inline-flex; color: var(--accent-primary); }
+.pl-meta .pl-cut[hidden] { display: none; }
+.pl-meta .pl-cut svg { width: 12px; height: 12px; }
+
+.pick-clip:hover {
+  border-color: var(--border-secondary);
+}
+
+.pick-clip.on {
+  border-color: var(--accent-primary);
+  background: var(--bg-tertiary);
+}
+
+/* التذييل لاصق أسفل النافذة: سطر «حفظ في» ثم سطر الجودات وزر التحميل —
+   كلاهما يبقى مرئياً مهما طال المحتوى (نمط لوحة التحميل في IDM). */
+.pick-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 10px 4px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-primary);
+}
+
+/* صفّ ما قبل التحميل: مكان الحفظ + الترجمة في سطر واحد مضغوط (يلتفّ عند الضيق) */
+.pick-opts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pick-opts .pick-save {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-opts .pick-panel {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.pick-opts .pick-subs {
+  width: auto;
+  min-width: 140px;
+}
+
+/* تنبيه التذييل: بطاقة عائمة تظهر ثم تتلاشى تلقائياً (طلب المالك
+   2026-10-28) بدل نصّ أخضر راكن يبقى حتى الإجراء التالي. */
+.pick-foot [data-note] {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  max-width: 78%;
+  padding: 8px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-secondary);
+  border-radius: 3px;
+  color: var(--text-primary);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 280ms ease,
+    visibility 280ms;
+}
+
+.pick-foot [data-note].on:not(:empty) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pick-foot [data-note].foot-note-err {
+  color: color-mix(in srgb, var(--accent-error) 88%, var(--text-primary));
+  border-color: color-mix(in srgb, var(--accent-error) 55%, transparent);
+}

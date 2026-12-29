@@ -1,0 +1,55 @@
+/* ═══════════════════════════════════════════════════════════════
+   منصّة المعاينة: الإطار والفيديو ومؤشّر الصوت
+   (فُكِّك من picker.css لحدّ الأسطر — PLAN.md §9).
+   ═══════════════════════════════════════════════════════════════ */
+
+.pick-stage {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  /* لا لوحة رمادية خلف الفيديو: المنصّة شفافة، والإطار والزوايا على الفيديو
+     نفسه — فتحتوي المساحة على الصورة وحدها بلا شرائط جانبية
+     (طلب المالك 2026-11-07). */
+  background: transparent;
+  border: 0;
+}
+
+/* مؤشّر الصوت: أيقونة + نسبة **في منتصف الفيديو** — بلا إطار ولا خلفية
+   (طلب المالك 2026-11-02)، يظهر لحظة ↑/↓ ثم يتلاشى. */
+.pick-vol {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font: 600 15px/1 var(--font-mono);
+  text-shadow: 0 1px 10px #000c;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+.pick-vol.on {
+  opacity: 1;
+}
+
+.pick-vol svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pick-video {
+  display: block;
+  width: 100%;
+  /* يبقى 16:9 ولا يبتلع النافذة: اللوحات تحته مرئية دائماً بلا تمرير */
+  max-width: calc(44vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  background: var(--surface-solid-dark);
+  /* الإطار هنا (لا على المنصّة) حتى لا تظهر مساحة رمادية حول الفيديو */
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+}

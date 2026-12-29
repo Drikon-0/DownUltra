@@ -1,0 +1,102 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — Reset وأساسيات عامة
+   ═══════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* حقول موحّدة بقالب الريزوغراف: حقل فاتح + حد حبر داكن + انزياح سماوي عند التركيز */
+input,
+select {
+  font-family: inherit;
+  color: var(--riso-ink);
+  background: var(--riso-field);
+  border: 1.5px solid var(--riso-ink);
+  border-radius: 2px;
+  padding: var(--space-sm) var(--space-md);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input::placeholder {
+  color: var(--riso-field-muted);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--riso-slab);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--riso-slab) 60%, transparent);
+}
+
+/* قائمة منسدلة: الخيارات بثيم داكن متوافق مع البرنامج (طلب المالك) */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--riso-paper) 45%, var(--bg-elevated));
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--riso-slab) 60%, var(--bg-elevated));
+}
+
+::selection {
+  background: var(--riso-slab);
+  color: var(--riso-ink);
+}
+
+/* ── سطح مكتب لا صفحة ويب (طلب المالك 2026-11-11) ── */
+/* الصور والفيديو لا تُسحب ولا تُحدَّد؛ التحديد يبقى في الحقول وحدها */
+img,
+svg,
+video,
+canvas {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}

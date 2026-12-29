@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — الهيكل: «لوح الطباعة» (قالب ريزوغراف موحّد)
+   ⚠️ القرار الحاسم (2026-10-25، بطلب المالك): الكبسولة الاستدارة
+   استُبدلت بلوح حبر مشطوف الحواف — نفس قصّة لوحة الشعار وزر التحميل —
+   بحافّة سماوية مزحزحة (ظل ‎drop-shadow‎ يظهر ما بعد القصّ).
+   التبويب النشط = حبر برتقالي مشطوف بظل سماوي صلب = انزياح الطباعة.
+   ⚠️ الألوان من tokens.css فقط؛ الهوية (الشعار/الاسم/الخطوط/الثيم) ثابتة.
+   ═══════════════════════════════════════════════════════════════ */
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--riso-paper) 5%, transparent) 1.2px,
+    transparent 1.4px
+  );
+  background-size: 14px 14px;
+}
+
+/* ── لوح الحبر العلوي: الهوية + التبويبات + اللغة ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin: var(--space-md) var(--space-md) var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--riso-ink);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  filter: drop-shadow(5px 5px 0 color-mix(in srgb, var(--riso-slab) 55%, transparent));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: none;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.brand-name {
+  direction: ltr; /* الاسم اللاتيني لا ينقلبه RTL أبداً */
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-name .brand-down {
+  color: var(--brand-down);
+}
+
+.brand-name .brand-ultra {
+  color: var(--brand-ultra);
+}
+
+.brand-copyright {
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: var(--riso-foot-text);
+}
+
+/* ── شريط التبويبات: لوح بلا حدود متقطّعة (حُذفت المسطرة بطلب المالك) ── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  padding: 4px;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-primary);
+  border-radius: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 7px 14px;
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.nav-item:hover {
+  background: color-mix(in srgb, var(--riso-paper) 18%, transparent);
+  color: var(--text-primary);
+}
+
+/* التبويب النشط: حبر برتقالي مشطوف + انزياح طباعة سماوي صلب */
+.nav-item.active {
+  background: var(--riso-paper);
+  color: var(--riso-ink);
+  /* نفس قصّة الأزرار المكتوبة: نسبة من ارتفاع التبويب */
+  clip-path: polygon(
+    var(--cut-btn) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn)),
+    calc(100% - var(--cut-btn)) 100%,
+    0 100%,
+    0 var(--cut-btn)
+  );
+  filter: drop-shadow(3px 3px 0 color-mix(in srgb, var(--riso-slab) 75%, transparent));
+}
+
+.nav-item .nav-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.nav-item .nav-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── شريط متوازن: مبدّل اللغة صار في الإعدادات فقط (طلب المالك) ── */
+.header-spacer {
+  flex: none;
+  width: 96px;
+}
+
+/* ── منطقة المحتوى: كومبوزيشن متمركز، بلا فراغات ── */
+.content {
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-xl) var(--space-lg);
+}
+
+/* الرئيسية بلا تمرير عمودي إطلاقاً — لا «مسطرة» تتحرك أعلى/أسفل (طلب المالك).
+   تخطيط عمودي مرن: البطل يملأ الفراغ ويتقلّص لطابور التحميل دون تجاوز النافذة. */
+body[data-view="home"] .content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-view="home"] .hero {
+  flex: 1 1 auto;
+  min-height: min(545px, calc(100vh - 280px));
+}
+
+body[data-view="home"] .queue-panel {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.page-view {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.page-view h1 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-sm);
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--riso-slab) 45%, transparent);
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-lg);
+}
+

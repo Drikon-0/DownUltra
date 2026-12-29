@@ -1,0 +1,358 @@
+/* ═══════════════════════════════════════════════════════════════
+   مشغّل البلاي ليست — إضافات 2026-11-21: أزرار الفيديو المخفية عند
+   الابتعاد عن الحافة، جودة البثّ بالألوان، لوحة الشفافية، قفل الموضع،
+   مقبض الريسايز، واسم المقطع المارّ حسب اتجاه الكتابة.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* نافذة المشغّل: مقياس واحد يكبّر/يصغّر كل العناصر بنسب متساوية (الريسايز)
+   العرض يبقى التصميمي والـtransform يتكفّل بالمقاس كله */
+body[data-win="player"] .plx-main {
+  width: var(--plx-w, 540px);
+}
+
+/* البطاقة في نافذة المشغّل تملأ النافذة من زاويتها العليا-اليسرى.
+   قاعدة `.plx` العامة تُثبّتها `right:18px; bottom:18px` (بطاقة عائمة فوق
+   المحتوى) — وفي نافذة المشغّل وحدها كانت تلك الـ18px تبقى فراغاً على
+   اليمين والأسفل، ويزيدها الفرق `العرض×(1−المقياس)` لأن الـtransform يبدأ
+   من أعلى-يسار الصندوق. النتيجة: هامش يميني متضخّم كلما صغر المقياس. */
+body[data-win="player"] .plx {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  /* حشو 10px من player-media.css كان يترك شريطاً شفافاً حول البطاقة داخل
+     النافذة، فيُضاف إلى هامش الحافة ويبدو غير متساوٍ (يمين/أسفل أكبر).
+     نافذة المشغّل = البطاقة × المقياس، فلا حشو داخلي إطلاقاً. */
+  padding: 0;
+  align-items: stretch;
+  /* العرض التصميمي ثابت في نافذة المشغّل: قاعدة `@media (max-width: 900px)`
+     في player.css تجعله 470px لأن عرض النافذة دائماً أقل من 900، بينما
+     `.plx` يبقى 540px — فينشأ فراغ 70px داخل النافذة على اليمين (في واجهة
+     LTR) ويُضاف إلى هامش الحافة. هذا التجاوز أعلى تخصيصاً من الاستعلام. */
+  --plx-w: 540px;
+  transform: scale(var(--plx-s, 1));
+  transform-origin: 0 0;
+}
+
+body[data-win="player"] .plx-main {
+  align-self: stretch;
+  width: var(--plx-w, 540px);
+}
+
+/* نافذة المشغّل: لا زاوية مشطوفة على نافذة العرض — القصّ 14px كان يترك
+   **مثلثاً أبيض** في زاوية النافذة (خلفية الصفحة تطل من مكان القصّ) */
+body[data-win="player"] .plx-video {
+  clip-path: none;
+}
+
+/* خلفية النافذة شفافة تماماً: أي شفافية متبقّية كانت تُظهر بياض WebView */
+html[data-win="player"],
+body[data-win="player"] {
+  background: transparent;
+}
+
+/* سحب حافة النافذة: المقياس يتبع الحافة مباشرة. انتقال transform هنا كان
+   يجعل المحتوى يتخلّف عن الحدّ ويتذبذب (يبدو الريسايز كأنه يغلتش) */
+body[data-win="player"] .plx[data-rsz="1"] {
+  transition: none;
+}
+
+/* ملء الشاشة يملك المقاس وحده، والمصغّر يضمّ مقياسه إلى انكماشه */
+body[data-win="player"] .plx[data-full="1"] {
+  transform: none;
+}
+
+body[data-win="player"] .plx[data-mini="1"] {
+  transform: scale(calc(var(--plx-s, 1) * 0.94));
+}
+
+body[data-win="player"] .plx[data-stage="video"]:not([data-full="1"]) .plx-video {
+  height: calc(var(--plx-w, 540px) * 9 / 16);
+}
+
+/* في وضع القرص لا فيديو يستحق 9/16: مساحة أطول تعني حلقة أكبر وخطوط أطول */
+body[data-win="player"] .plx[data-stage="disc"]:not([data-full="1"]) .plx-video {
+  height: calc(var(--plx-w, 540px) * 11 / 16);
+}
+
+/* ملء الشاشة للمسرح (قرص/مكعّب): خلفية المسرح الداكنة نفسها حتى في الوضع
+   الملصق، لأن قاعدة `data-stage="disc"` لا تنطبق عليه */
+.plx[data-full="1"]:not([data-stage="video"]) .plx-video {
+  background: radial-gradient(circle at 50% 42%, #181822 0%, #0a0a0f 68%, #050507 100%);
+}
+
+/* ── أزرار نافذة الفيديو: تظهر قرب الحافة أو فوقها فقط ── */
+.plx-video [data-act] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.plx-video[data-hud="1"] [data-act] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── مؤشّر جودة البثّ (أونلاين فقط) ── */
+.plx-q {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.plx-q[data-level="0"] {
+  display: none;
+}
+
+.plx-q i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+
+.plx-q i:nth-child(1) {
+  height: 4px;
+}
+
+.plx-q i:nth-child(2) {
+  height: 7px;
+}
+
+.plx-q i:nth-child(3) {
+  height: 10px;
+}
+
+.plx-q[data-level="1"] {
+  color: #f87171;
+}
+
+.plx-q[data-level="2"] {
+  color: #fbbf24;
+}
+
+.plx-q[data-level="3"] {
+  color: #4ade80;
+}
+
+.plx-q[data-level="1"] i:nth-child(1),
+.plx-q[data-level="2"] i:nth-child(-n + 2),
+.plx-q[data-level="3"] i {
+  opacity: 1;
+}
+
+/* ── اسم المقطع المارّ (اتجاه الحركة حسب لغة النص) ── */
+.plx-title {
+  position: relative;
+}
+
+.plx-title-in {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.plx-title[data-marq="1"] .plx-title-in {
+  animation: plx-marq var(--plx-dur, 8s) linear infinite;
+}
+
+/* اتجاه واحد فقط: يمشي إلى النهاية ثم يعود إلى البداية بلا رجوع مرئي */
+@keyframes plx-marq {
+  0%,
+  6% {
+    transform: translateX(0);
+  }
+  94%,
+  100% {
+    transform: translateX(var(--plx-shift, 0px));
+  }
+}
+
+/* ── قفل الموضع ── */
+.plx-lock-on {
+  display: none;
+}
+
+.plx[data-locked="1"] .plx-lock-off {
+  display: none;
+}
+
+.plx[data-locked="1"] .plx-lock-on {
+  display: inline-flex;
+}
+
+.plx[data-locked="1"] .plx-grip {
+  color: var(--brand-ultra);
+}
+
+.plx[data-locked="1"] .plx-card {
+  cursor: default;
+}
+
+/* المقاس انتقل إلى شريط في لوحة المظهر — لا أيقونة على البطاقة */
+.plx-scale {
+  width: 100%;
+  accent-color: var(--brand-ultra);
+}
+
+.plx-scale-val {
+  font-family: var(--font-mono);
+  color: var(--brand-ultra);
+}
+
+/* جودة العرض (لا التحميل): قائمة صغيرة داخل لوحة المظهر */
+.plx-vq {
+  width: 100%;
+  padding: 4px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  accent-color: var(--brand-ultra);
+}
+
+.plx-vq-hint {
+  font-size: 0.56rem;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+/* ── عداد الجودة: السرعة المعلنة والمخزون أمام المؤشر بدقّة عُشر ثانية ── */
+.plx-qnum {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.plx-qnum:empty {
+  display: none;
+}
+
+.plx-q[data-level="1"] + .plx-qnum {
+  color: color-mix(in srgb, #f87171 65%, var(--text-muted));
+}
+
+.plx-q[data-level="2"] + .plx-qnum {
+  color: color-mix(in srgb, #fbbf24 65%, var(--text-muted));
+}
+
+.plx-q[data-level="3"] + .plx-qnum {
+  color: color-mix(in srgb, #4ade80 65%, var(--text-muted));
+}
+
+/* ── نبض القرص: الدوران طبيعي ثابت، والضربات تُرسم كطبقة أوفرلي شفافة فوقه
+   — نفس راسم القرص الكبير (disc-bands.ts + disc-render.ts) فلا رسمان.
+   bass.ts يضبط --plx-bass (0..1) على البطاقة، ومنه: زوم خفيف للقرص، وهالة
+   باس، وانفصال لوني (RGB split) على الغلاف. */
+.plx {
+  --plx-bass: 0;
+}
+
+.plx-disc {
+  transform: scale(calc(1 + var(--plx-bass) * 0.16));
+  box-shadow: 0 0 calc(2px + var(--plx-bass) * 18px)
+    rgba(100, 208, 255, calc(0.1 + var(--plx-bass) * 0.5));
+}
+
+/* نفس زوم القرص على الحالة hover كي لا يقفز المقاس عند مرور المؤشر */
+.plx-disc:hover {
+  transform: scale(calc(1.04 + var(--plx-bass) * 0.16));
+}
+
+/* انفصال القنوات مع الضربة: نسختان حمراء/سماوية من الغلاف الدوّار منزاحتان
+   يميناً ويساراً — كرومِيَّة لونية بلا عناصر إضافية. */
+.plx-cover {
+  filter: drop-shadow(calc(var(--plx-bass) * 2.4px) 0 0 rgba(255, 32, 88, 0.8))
+    drop-shadow(calc(var(--plx-bass) * -2.4px) 0 0 rgba(32, 150, 255, 0.8));
+}
+
+/* الحلقة 76px: تتجاوز القرص 48px بـ14px من كل جهة. القصّ الذي كان يظهر
+   «مقطوعاً» عند موجة الباس العالية كان من **لوحة الرسم** نفسها (الحلقة 64 =
+   نصف لوحة 32، والذروة تبلغ 37) لا من البطاقة: صار `room` في `disc-shape.ts`
+   يحترم المساحة المتاحة، واللوحة 76px (نصف 38) تُبقي الذروة والهالة داخلها.
+   مزج screen يجعلها طبقة ضوء فوق الغلاف الدوّار لا غطاءً عليه. */
+.plx-row1 {
+  padding-top: 3px;
+}
+
+.plx-ring {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%) scale(calc(1 + var(--plx-bass) * 0.08));
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plx-title[data-marq="1"] .plx-title-in {
+    animation: none;
+  }
+
+  .plx-ring,
+  .plx-disc {
+    display: none;
+  }
+
+  .plx-disc {
+    transform: none;
+  }
+}
+
+/* ── المقاس: الشريط + زر التطبيق ──
+   سحب الشريط لا يغيّر حجم المشغّل مباشرةً (كان يهتزّ أثناء السحب)؛ الزرّ
+   رمادي حتى يتغيّر الاختيار ثم يصير أزرق دليلاً على وجود تغيير لم يُطبَّق. */
+.plx-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plx-scale-row .plx-scale {
+  flex: 1;
+  min-width: 0;
+}
+
+.plx-scale-apply {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 2px;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
+  cursor: default;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.plx-scale-apply svg {
+  width: 13px;
+  height: 13px;
+}
+
+.plx-scale-apply.on {
+  color: var(--brand-ultra);
+  border-color: color-mix(in srgb, var(--brand-ultra) 55%, transparent);
+  background: color-mix(in srgb, var(--brand-ultra) 16%, transparent);
+  cursor: pointer;
+}
+
+.plx-scale-apply.on:hover {
+  background: color-mix(in srgb, var(--brand-ultra) 28%, transparent);
+}

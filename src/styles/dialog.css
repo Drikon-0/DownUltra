@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — نافذة تأكيد/تنبيه داخلية (components/dialog.ts)
+   بدل صناديق ويندوز الرمادية: لوحة بحبر البرنامج + شريط علوي
+   برتقالي وانزياح سماوي على زر الموافق (طلب المالك 2026-11-04).
+   ═══════════════════════════════════════════════════════════════ */
+
+.dlg-back {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg-primary) 74%, transparent);
+  backdrop-filter: blur(3px);
+  animation: dlg-fade 130ms ease-out;
+}
+
+.dlg {
+  width: min(420px, 100%);
+  padding: 20px 22px 18px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-secondary);
+  border-top: 3px solid var(--riso-paper);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--riso-ink) 55%, transparent);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  animation: dlg-pop 150ms ease-out;
+}
+
+.dlg-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dlg-msg {
+  margin: 10px 0 18px;
+  /* تعليمات الربط متعدّدة الأسطر: كل خطوة في سطرها */
+  white-space: pre-line;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  /* الرسالة قد تكون مساراً طويلاً: لا تفيض باللوحة */
+  overflow-wrap: anywhere;
+}
+
+.dlg-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* حصر الأنماط: أزرار اللوحة لا ترث تنسيقات صفحة أخرى */
+.dlg-foot .btn-primary,
+.dlg-foot .btn-ghost {
+  min-width: 92px;
+}
+
+/* أيقونة صرفة في اللوحة: مربّع صغير بدل عرض النصّ (طلب المالك 2026-11-10) */
+.dlg-foot .btn-icon {
+  min-width: 44px;
+  width: 44px;
+}
+
+@keyframes dlg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dlg-pop {
+  from { transform: translateY(6px) scale(0.985); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg-back,
+  .dlg {
+    animation: none;
+  }
+}

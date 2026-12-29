@@ -1,0 +1,15 @@
+# تبعيات ومخرجات بناء (لا تُرفع)
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# بيئة وأسرار محلية
+.env
+.env.*
+*.local
+
+# ملفات تشغيل ونظام
+*.log
+.DS_Store
+Thumbs.db

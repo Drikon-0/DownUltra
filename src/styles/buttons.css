@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════════════════════
+   أزرار DownUltra المكتوبة — هوية واحدة (قصّة زاوية + مقاسات مطابقة)
+   كانت في components.css، فُكِّكت هنا لحدّ الأسطر (PLAN.md §9).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── زر أساسي: قالب ريزوغراف — حبر برتقالي مشطوف + انزياح سماوي صلب ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--riso-paper);
+  color: var(--riso-ink);
+  font-weight: 700;
+  /* نفس مقاسات الأزرار الثانوية (2026-11-07) — لا زرّ أعرض/أطول من جاره */
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  clip-path: polygon(
+    var(--cut-btn) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn)),
+    calc(100% - var(--cut-btn)) 100%,
+    0 100%,
+    0 var(--cut-btn)
+  );
+  filter: drop-shadow(4px 4px 0 color-mix(in srgb, var(--riso-slab) 70%, transparent));
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 color-mix(in srgb, var(--riso-slab) 70%, transparent));
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  filter: drop-shadow(0 0 0 transparent);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4) drop-shadow(2px 2px 0 color-mix(in srgb, var(--riso-slab) 40%, transparent));
+}
+
+.btn-primary svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* أزرار ثانوية بقالب الريزوغراف — نفس قصّة شريط التنقل واللوحة
+   (زاوية مقصوصة أعلى-يسار وأسفل-يمين) بدل المستطيل المستدير،
+   فكل زرّ مكتوب في البرنامج يحمل هوية واحدة (طلب المالك 2026-11-07). */
+.btn-ghost,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  /* مطابقة زر الهوية: نفس الخط والحشو ⇒ نفس الارتفاع بالضبط */
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(
+    var(--cut-btn) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn)),
+    calc(100% - var(--cut-btn)) 100%,
+    0 100%,
+    0 var(--cut-btn)
+  );
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+/* زرّ رمادي بلوحة الهوية: بلا حدود (قصّة الزاوية تُقطع مع الحدّ فتبدو مكسورة)،
+   التمييز بالملء، وظلّ الانزياح السماوي يظهر عند المرور كإحساس "زرّ مطبوع". */
+.btn-ghost {
+  background: color-mix(in srgb, var(--bg-tertiary) 55%, transparent);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--riso-paper) 16%, var(--bg-tertiary));
+  color: var(--text-primary);
+}
+
+.btn-quiet {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--riso-paper) 13%, var(--bg-tertiary));
+}
+
+.btn-ghost:disabled,
+.btn-quiet:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* زر أيقونة صرف (بلا نص): مربّع متساوٍ والوسمِ `title` يشرح الوظيفة —
+   أيقونات Lucide في لوح الطابور (طلب المالك 2026-11-10). */
+.btn-icon {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* زر أساسي أيقوني (تحميل · حفظ · تشغيل): نفس مقاس جاره، ويتّسع لعدّاد صغير */
+.btn-primary.btn-icon {
+  width: auto;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+}
+

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0d12"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff1744"/>
+      <stop offset="1" stop-color="#00b0ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <!-- البطاقة 1 -->
+    <g transform="translate(40 50)">
+      <rect width="270" height="230" rx="20" fill="#18181b" stroke="#3f3f46"/>
+      <rect width="270" height="6" rx="3" fill="url(#acc)"/>
+      <circle cx="135" cy="82" r="34" fill="#09090b" stroke="#ff5338" stroke-width="2"/>
+      <text x="135" y="95" font-size="34" font-weight="700" fill="#ff5338">1</text>
+      <text x="135" y="160" font-size="26" font-weight="700" fill="#f4f4f5">الصق الرابط</text>
+      <text x="135" y="192" font-size="18" fill="#a1a1aa">Paste the link</text>
+    </g>
+    <!-- سهم -->
+    <path d="M320 165 h40" stroke="#3f3f46" stroke-width="4" stroke-linecap="round"/>
+    <path d="M352 155 l12 10 l-12 10" fill="none" stroke="#ff5338" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- البطاقة 2 -->
+    <g transform="translate(374 50)">
+      <rect width="270" height="230" rx="20" fill="#18181b" stroke="#3f3f46"/>
+      <rect width="270" height="6" rx="3" fill="url(#acc)"/>
+      <circle cx="135" cy="82" r="34" fill="#09090b" stroke="#00b0ff" stroke-width="2"/>
+      <text x="135" y="95" font-size="34" font-weight="700" fill="#00b0ff">2</text>
+      <text x="135" y="160" font-size="26" font-weight="700" fill="#f4f4f5">اختر الجودة</text>
+      <text x="135" y="192" font-size="18" fill="#a1a1aa">Pick the real quality</text>
+    </g>
+    <path d="M654 165 h40" stroke="#3f3f46" stroke-width="4" stroke-linecap="round"/>
+    <path d="M686 155 l12 10 l-12 10" fill="none" stroke="#00b0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- البطاقة 3 -->
+    <g transform="translate(708 50)">
+      <rect width="270" height="230" rx="20" fill="#18181b" stroke="#3f3f46"/>
+      <rect width="270" height="6" rx="3" fill="url(#acc)"/>
+      <circle cx="135" cy="82" r="34" fill="#09090b" stroke="#ff5338" stroke-width="2"/>
+      <text x="135" y="95" font-size="34" font-weight="700" fill="#ff5338">3</text>
+      <text x="135" y="160" font-size="26" font-weight="700" fill="#f4f4f5">قص المقاطع</text>
+      <text x="135" y="192" font-size="18" fill="#a1a1aa">Trim the clips</text>
+    </g>
+    <path d="M988 165 h40" stroke="#3f3f46" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1020 155 l12 10 l-12 10" fill="none" stroke="#ff5338" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- البطاقة 4 -->
+    <g transform="translate(1042 50)">
+      <rect width="200" height="230" rx="20" fill="#18181b" stroke="#3f3f46"/>
+      <rect width="200" height="6" rx="3" fill="url(#acc)"/>
+      <circle cx="100" cy="82" r="34" fill="#09090b" stroke="#00b0ff" stroke-width="2"/>
+      <text x="100" y="95" font-size="34" font-weight="700" fill="#00b0ff">4</text>
+      <text x="100" y="160" font-size="26" font-weight="700" fill="#f4f4f5">حمّل</text>
+      <text x="100" y="184" font-size="25" font-weight="700" fill="#f4f4f5">أو طابور</text>
+      <text x="100" y="212" font-size="16" fill="#a1a1aa">Download / Queue</text>
+    </g>
+  </g>
+</svg>

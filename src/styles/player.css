@@ -1,0 +1,395 @@
+/* ═══════════════════════════════════════════════════════════════
+   بطاقة المشغّل العائمة — بنفس هوية بطاقة إشعار التحميل (notify.css):
+   زجاج شفاف، إطار بتدرّج أحمر/أزرق، زوايا مشطوفة. تُركَّب في body فتبقى
+   فوق كل التبويبات. نافذة الفيديو والقرص الدوّار في player-media.css.
+   ═══════════════════════════════════════════════════════════════ */
+
+.plx {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  --plx-w: 540px;
+  width: var(--plx-w);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-ui);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  transform-origin: 100% 100%;
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+/* مصغّر إلى السشبة: تنكمش ثم تُخفى النافذة (الصوت مستمر) */
+.plx[data-mini="1"] {
+  transform: scale(0.94) translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plx[hidden] {
+  display: none;
+}
+
+/* عمود البطاقة: يحتفظ بالعرض التصميمي بينما يتّسع `.plx` (إلى اليمين) لدرج
+   الإعدادات الخارجي — فيبقى المشغّل في مكانه ويظهر الدرج إلى يمينه. */
+.plx-main {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  width: var(--plx-w, 540px);
+}
+
+/* ── البطاقة ── */
+/* الإطار: خلفية البطاقة نفسها تدرّج الهوية، والسطح الداخلي طبقة فوقه —
+   فيلتف اللون حول الحواف الأربعة والمشطوفين كاملةً (طلب المالك 2026-11-21:
+   الحواف لم تكن مكتملة مع mask-composite). */
+.plx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 13px 11px;
+  background: linear-gradient(145deg, var(--brand-down), var(--brand-ultra) 55%, var(--brand-down));
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  cursor: grab;
+  user-select: none;
+}
+
+.plx-card button {
+  cursor: pointer;
+}
+
+.plx-card::before {
+  content: "";
+  position: absolute;
+  inset: 1.6px;
+  background: color-mix(in srgb, var(--bg-secondary) 96%, transparent);
+  backdrop-filter: blur(16px);
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  pointer-events: none;
+}
+
+/* المحتوى فوق السطح الداخلي */
+.plx-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.plx-row1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.plx-grip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 34px;
+  padding: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.plx-grip:hover {
+  color: var(--text-secondary);
+}
+
+.plx-grip svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── العنوان والعدّاد ── */
+.plx-meta {
+  flex: 1;
+  min-width: 0;
+  /* قصّ الفائض: سطر المصدر الطويل كان يزحف تحت أزرار الأدوات
+     فيغطّي زرّ المسرح والترس (شكوى «اختفى الزر»). */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plx-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plx-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.plx-mode {
+  color: var(--brand-ultra);
+}
+
+.plx-tools {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+/* ── أزرار الأيقونات ── */
+.plx-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.plx-ico:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.plx-ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+.plx-speed .plx-rate {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+/* حالات الأيقونات المتبادلة */
+.plx-i-pause,
+.plx-i-one,
+.plx-v-shut,
+.plx-v-disc,
+.plx-v-off {
+  display: none;
+}
+
+.plx[data-playing="1"] .plx-i-play {
+  display: none;
+}
+
+.plx[data-playing="1"] .plx-i-pause {
+  display: inline-flex;
+}
+
+.plx[data-repeat="one"] .plx-i-rep {
+  display: none;
+}
+
+.plx[data-repeat="one"] .plx-i-one {
+  display: inline-flex;
+}
+
+/* زر المسرح: فيلم (مغلق) ← موسيقى (قرص عائم) ← سهم (داخل المشغّل) */
+.plx[data-stage="video"] .plx-v-open {
+  display: none;
+}
+
+.plx[data-stage="video"] .plx-v-disc {
+  display: inline-flex;
+}
+
+.plx[data-stage="disc"] .plx-v-open,
+.plx[data-stage="disc"] .plx-v-disc,
+.plx[data-stage="docked"] .plx-v-open,
+.plx[data-stage="docked"] .plx-v-disc {
+  display: none;
+}
+
+.plx[data-stage="disc"] .plx-v-shut,
+.plx[data-stage="docked"] .plx-v-shut {
+  display: inline-flex;
+}
+
+.plx[data-stage="docked"] .plx-v-shut svg {
+  transform: rotate(180deg);
+}
+
+/* زر المسرح النشط: لون الأكسنت كي يبقى ظاهراً أنه التبديل الجاري */
+.plx[data-stage="video"] [data-act="video"],
+.plx[data-stage="disc"] [data-act="video"],
+.plx[data-stage="docked"] [data-act="video"] {
+  color: var(--brand-ultra);
+  background: color-mix(in srgb, var(--brand-ultra) 14%, transparent);
+}
+
+.plx[data-muted="1"] .plx-v-on {
+  display: none;
+}
+
+.plx[data-muted="1"] .plx-v-off {
+  display: inline-flex;
+}
+
+.plx[data-shuffle="1"] [data-act="shuffle"],
+.plx[data-repeat="all"] [data-act="repeat"],
+.plx[data-repeat="one"] [data-act="repeat"] {
+  color: var(--brand-ultra);
+  background: color-mix(in srgb, var(--brand-ultra) 14%, transparent);
+}
+
+/* ── الموجة الصوتية وشريط التقدّم ── */
+.plx-wavebox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 1px;
+}
+
+.plx-wave {
+  display: block;
+  width: 100%;
+  height: 38px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.plx-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  padding: 0 1px;
+}
+
+/* ── صف الأدوات ── */
+.plx-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plx-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.plx-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-down), var(--brand-ultra));
+  color: var(--text-on-accent);
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.plx-play:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.plx-play:active {
+  transform: scale(0.97);
+}
+
+.plx-play svg {
+  width: 17px;
+  height: 17px;
+}
+
+.plx-vol {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.plx-vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 70px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--border-secondary);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.plx-vol-range:focus {
+  box-shadow: none;
+  border: 0;
+}
+
+.plx-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 0;
+}
+
+.plx-err {
+  font-size: 0.66rem;
+  color: var(--accent-error);
+  padding-top: 1px;
+}
+
+.plx-err[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .plx {
+    --plx-w: 470px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plx {
+    transition: none;
+  }
+}
+
+/* ── تركيز الموجة (بعد خمس ثوانٍ بلا لمس الشريط) ──
+   إطار متوهّج خفيف يوحي بأن الشريط هو بؤرة المشهد؛ لا يزيح أي شيء
+   (box-shadow لا يحتلّ مساحة) فلا يتغيّر مقاس النافذة. */
+.plx-wavebox {
+  border-radius: 6px;
+  transition: box-shadow 220ms ease;
+}
+
+

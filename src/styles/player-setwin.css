@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════════
+   نافذة إعدادات المشغّل المنفصلة (`psettings`): اللوحة تملأ النافذة
+   كلها كبطاقة مستقلة. قواعد `.plx > .plx-set` في player-set.css لا
+   تنطبق هنا (الأب `.plx-setw` لا `.plx`)، فنبني سطح اللوحة هنا.
+   ═══════════════════════════════════════════════════════════════ */
+
+[data-win="psettings"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+body[data-win="psettings"] {
+  margin: 0;
+  padding: 0;
+}
+
+.plx-setw {
+  position: fixed;
+  inset: 0;
+  padding: 8px;
+  font-family: var(--font-ui);
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+}
+
+/* سطح اللوحة: زجاج داكن بحدّ خفيف وزوايا مستديرة */
+.plx-setw .plx-set {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-secondary) 97%, transparent);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+/* شريط أعلى اللوحة مقبض سحب: مساحة أوسع لالتقاط النافذة */
+.plx-setw .plx-set-top {
+  cursor: grab;
+  padding: 10px 12px;
+}
+
+.plx-setw .plx-set-top:active {
+  cursor: grabbing;
+}
+
+/* زرّ الإغلاق يبقى قابلاً للنقر داخل مقبض السحب */
+.plx-setw .plx-set-top button {
+  cursor: pointer;
+}
+
+/* قائمة الإعدادات تُمرَّر داخل النافذة، لا تُخرجها */
+.plx-setw .plx-set-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px 14px;
+  overflow-y: auto;
+}
+
+/* زرّ الأوتو والشارات تبقى في سطر واحد مع العنوان */
+.plx-setw .plx-set-title {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plx-setw {
+    filter: none;
+  }
+}

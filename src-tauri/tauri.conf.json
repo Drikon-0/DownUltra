@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DownUltra",
+  "version": "0.0.2",
+  "identifier": "com.drikon.downultra",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1440",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "DownUltra",
+        "width": 980,
+        "height": 660,
+        "minWidth": 860,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "theme": "Dark",
+        "additionalBrowserArgs": "--enable-unsafe-swiftshader --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection",
+        "backgroundColor": "#09090b"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Drikon",
+    "copyright": "© 2026 Drikon",
+    "category": "Utility",
+    "shortDescription": "DownUltra — multi-site video downloader by Drikon",
+    "longDescription": "DownUltra downloads video and audio from supported sites and Steam, with real quality detection, trimming and a download queue.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerIcon": "installer/setup.ico",
+        "uninstallerIcon": "installer/setup.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp",
+        "uninstallerHeaderImage": "installer/uninstaller.bmp",
+        "installerHooks": "installer/hooks.nsh",
+        "languages": ["Arabic", "English"],
+        "displayLanguageSelector": false,
+        "startMenuFolder": "DownUltra"
+      }
+    }
+  }
+}

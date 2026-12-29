@@ -1,0 +1,327 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — لوحات الصفحات: الإعدادات + مسارات الحفظ + نتيجة التحليل
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══ صفحة الإعدادات (المرحلة 2) — لوحات ريزوغراف ═══ */
+.settings-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.settings-view h1 {
+  margin-bottom: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--bg-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--riso-paper) 40%, transparent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--riso-slab) 30%, transparent);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-bottom: 1px solid var(--border-secondary);
+  padding-bottom: var(--space-sm);
+}
+
+.panel-head h2 {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.panel-head .micro {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  padding: var(--space-md);
+}
+
+.tool header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool .lbl {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.tool .micro {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.tool .path {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+/* أُلغي تصغير زر «install» هنا: كان 30px مقابل 36px لبقية الأزرار،
+   فيبدو زرّ الهوية صغيراً بجانب جاره (طلب المالك 2026-11-07). */
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.paths label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.paths input {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* حقول الإعدادات بثيم داكن محايد (طلب المالك: رمادية لا بيضاء) */
+.settings-view input,
+.settings-view select {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-secondary);
+}
+
+.settings-view input::placeholder {
+  color: var(--text-muted);
+}
+
+.panel-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--border-secondary);
+  padding-top: var(--space-md);
+}
+
+.foot-note {
+  margin-inline-end: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--riso-ok);
+}
+
+@media (max-width: 720px) {
+  .paths {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══ نتيجة التحليل والتحميل (المرحلة 3) ═══ */
+.dl-result {
+  margin-top: var(--space-lg);
+}
+/* بلا ملاحظة = بلا فراغ ولا هامش — لا شيء يدفع الصفحة للتمرير */
+.dl-result:empty {
+  margin-top: 0;
+}
+/* مساحة محجوزة للملاحظة فقط حين توجد — لا فراغ ميت يدفع الصفحة للتمرير */
+.dl-result:not(:empty) {
+  min-height: 60px;
+}
+
+/* الملاحظة تُحيط بنصّها فقط: عرض وارتفاع على قدر الكتابة لا صندوق عريض فراغه
+   أكبر من محتواه (طلب المالك 2026-11-06). */
+.dl-note {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-secondary);
+  padding: 7px 14px;
+  text-align: center;
+}
+
+.dl-note-err {
+  color: color-mix(in srgb, var(--accent-error) 85%, var(--text-primary));
+  border-color: color-mix(in srgb, var(--accent-error) 55%, transparent);
+}
+
+/* على خلفية البطل الحمراء كان الرمادي لا يُقرأ: حبر داكن فوق البرتقالي
+   (تباين قوي مع نفس هوية الريزوغراف). */
+.hero .dl-note {
+  color: var(--riso-ink);
+  border-color: color-mix(in srgb, var(--riso-ink) 55%, transparent);
+  background: color-mix(in srgb, var(--riso-paper) 55%, transparent);
+}
+
+.dl-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.dl-thumb {
+  width: 112px;
+  height: 63px;
+  flex: none;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--riso-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--riso-slab) 55%, transparent);
+}
+
+.dl-thumb-ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.dl-thumb-ph svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dl-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dl-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.dl-meta .micro {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.foot-note-err {
+  color: color-mix(in srgb, var(--accent-error) 85%, var(--text-primary));
+}
+
+/* عمود نتيجة القياس: الأزمنة فوق، وملاحظة «قياس/حفظ» تحتها مباشرة
+   (لا على الجانب الآخر من الصفّ). margin-auto يثبّت الزرّ يميناً. */
+.bench-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+
+/* تحت الأرقام مباشرة وبخارج التدفّق: ظهورها/اختفاءها لا يحرّك شيئاً */
+.bench-slot .foot-note {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  margin-inline-end: 0;
+  font-size: 0.7rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* نتيجة اختبار السرعة في الإعدادات: الأسرع أخضر والأبطأ أحمر. */
+.bench-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.bench-chip b {
+  font-weight: 700;
+}
+
+.bench-chip b.is-win {
+  color: var(--accent-success);
+  font-weight: 800;
+}
+
+.bench-chip b.is-slow {
+  color: var(--accent-error);
+}
+
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.opt-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent-warning);
+  cursor: pointer;
+}
+
+.opt-note {
+  margin: 8px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}

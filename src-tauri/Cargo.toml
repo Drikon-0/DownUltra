@@ -1,0 +1,33 @@
+[package]
+name = "downultra"
+version = "0.0.2"
+edition = "2021"
+description = "Professional multi-site video downloader"
+
+[lib]
+name = "downultra_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# tray-icon: أيقونة السشبة بجوار الساعة · image-png: فكّ ترميز icons/tray.png
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# المرحلة 2: تنزيل المحركات تلقائياً (HTTPS عبر rustls + أرشيف) ومجلدات محلية
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+zip = "2"
+dirs = "6"
+# إبراز الملف في المستكشف (SHOpenFolderAndSelectItems) — بدل explorer /select غير الموثوق
+tauri-plugin-opener = "2"
+# حوار اختيار مجلد الحفظ (زر المجلد في نافذة الاختيار)
+tauri-plugin-dialog = "2"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

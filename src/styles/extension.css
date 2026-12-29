@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — بطاقة «إضافة المتصفح» في الإعدادات (views/settings/extension.ts)
+   صفّ لكل متصفح مكتشف: الاسم + الإصدار + حالة الربط + زر ربط بأيقونة رابط.
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+
+.ext-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ext-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  padding: 8px 10px;
+}
+
+/* المربوط: إطار أخضر خفيف بدل صفّ محايد */
+.ext-row.is-on {
+  border-color: color-mix(in srgb, var(--riso-ok) 55%, transparent);
+}
+
+.ext-name {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ext-row .micro {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* الحالة تُدفَع لآخر الصف قبل زرّ الربط */
+.ext-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+}
+
+.ext-state svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* زرّ الربط: أيقونة رابط صرفة (التسمية في title وaria-label) */
+.ext-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* أزرار البطاقة: نسخ المسار · فتح صفحة الإضافة · مجلد الإضافة */
+.ext-tools {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.ext-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+
+.ext-line .micro {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  direction: ltr;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

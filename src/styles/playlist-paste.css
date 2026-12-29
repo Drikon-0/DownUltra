@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════════════════════
+   درج لصق قائمة التشغيل — جلب كل مقاطع الرابط ثم تحديد بعضها أو كلها.
+   منفصل عن playlist.css لحدّ الأسطر (CSS <= 400).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── درج اللصق: جلب مقاطع قائمة كاملة ثم تحديد بعضها أو كلها ── */
+.pl-paste {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1.5px solid var(--border-secondary);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
+}
+
+.pl-paste[hidden],
+.pl-paste-tools[hidden],
+.pl-paste-status[hidden] {
+  display: none;
+}
+
+.pl-paste-bar,
+/* قائمة ضخمة: زر «عرض مقاطع أكثر» يزيد دفعة الصفوف المرسومة */
+.pl-paste-more {
+  align-self: center;
+  margin-top: 4px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.pl-paste-more:hover {
+  border-color: var(--border-primary);
+  color: var(--text-primary);
+}
+
+.pl-paste-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-paste-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-primary);
+  border-radius: 2px;
+}
+
+.pl-paste-input:focus {
+  outline: none;
+  border-color: var(--riso-paper);
+}
+
+.pl-paste-status,
+.pl-paste-count {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+
+.pl-paste-count {
+  margin-inline-start: auto;
+  color: var(--text-muted);
+}
+
+.pl-paste-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.pl-p-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.pl-p-row:hover {
+  background: color-mix(in srgb, var(--bg-secondary) 60%, var(--bg-tertiary));
+}
+
+.pl-p-row.dup {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.pl-p-row input {
+  flex: none;
+  accent-color: var(--riso-paper);
+}
+
+.pl-p-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-p-dur,
+.pl-p-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.pl-p-tag {
+  color: var(--brand-ultra);
+}
+
+.pl-paste-empty {
+  padding: 8px 2px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}

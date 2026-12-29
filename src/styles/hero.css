@@ -1,0 +1,350 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — الهوية البصرية: «البطل» (ريزوغراف حبران)
+   ⚠️ الألوان من tokens.css فقط؛ مظهر الهوية لا يتغير أبداً.
+   الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══ Brand Hero — «ريزوغراف حبران» (النموذج المختار) ═══
+   خلفية حبر برتقالي + شريط سماوي مائل ‎-5°‎ + halftone يتلاشى نحو الأسفل،
+   لوحة شعار مشطوفة الحواف، عنوان عملاق مائل بانزياح طباعة سماوي،
+   حقل إدخال فاتح أحادي الحواف وزر حبر مشطوف، وتذييل حبر داكن.
+   ⚠️ الهوية: الاسم بلونين فقط — بلا خط فاصل بين Down و Ultra (بطلب المستخدم). */
+.hero {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 545px;
+  margin-inline: calc(var(--space-xl) * -1);
+  padding: 26px var(--space-xl) 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--riso-paper);
+}
+
+.hero-slab {
+  position: absolute;
+  top: 24%;
+  left: -8%;
+  right: -8%;
+  height: 175px;
+  background: var(--riso-slab);
+  transform: rotate(-5deg);
+  z-index: 0;
+}
+
+.hero-halftone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--riso-ink) 50%, transparent) 1.3px,
+    transparent 1.5px
+  );
+  background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero :is(.hero-lock, .hero-title, .hero-sub, .cmd, .hero-foot) {
+  position: relative;
+  z-index: 1;
+}
+
+/* غليتش الريزوغراف يُركَّب على الغلاف: حتى لا يقصّ clip-path اللوحة
+   ظلال الأحبار خارج حدودها. يُشغَّل مع كل تركيب للوحة
+   = تحميل الصفحة أو تبديل اللغة. */
+.hero-lock-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  /* backwards لا تحجز transform بعد الانتهاء — حركة التفعيل تتحكم بالشعار */
+  animation: riso-plate-glitch 460ms steps(1, end) backwards;
+}
+
+.hero-lock {
+  position: relative;
+  background: var(--riso-ink);
+  padding: 9px 18px 9px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* شريحة انزياح سماوية تقطع اللوحة أثناء الغليتش (مقصوصة بحدّ اللوحة) */
+.hero-lock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--riso-slab);
+  opacity: 0;
+  pointer-events: none;
+  animation: riso-slice-glitch 460ms steps(1, end) backwards;
+}
+
+/* مفاتيح الغليتش انتقلت إلى glitch.css (تفكيك §9 — حركة بلا سلوك) */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lock-wrap,
+  .hero-lock::after {
+    animation: none;
+  }
+  .hero-lock::after {
+    opacity: 0;
+  }
+  .hero-slab,
+  .hero-lock-wrap,
+  .hero-title,
+  .hero-sub,
+  .cmd {
+    transition: none; /* بلا حركة تفعيل عند تفضيل تقليل الحركة */
+  }
+}
+
+.hero-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+/* الاسم: لونان فقط — بلا خط فاصل بين Down و Ultra (بطلب المستخدم) */
+.hero-name {
+  direction: ltr; /* الاسم اللاتيني لا ينقلبه RTL أبداً */
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-name .brand-down {
+  color: var(--brand-down);
+}
+
+.hero-name .brand-ultra {
+  color: var(--brand-ultra);
+}
+
+.hero-title {
+  margin: 26px 0 0;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: var(--riso-ink);
+  text-shadow: 4px 4px 0 var(--riso-slab);
+  text-wrap: balance;
+}
+
+.hero-sub {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--riso-ink-soft);
+  max-width: 62ch;
+}
+
+/* ── شريط الأمر: حقل فاتح أحادي + زر حبر مشطوف ── */
+.cmd {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-top: 26px;
+  max-width: 620px;
+  width: 100%;
+}
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  background: var(--riso-field);
+  border: none;
+  color: var(--riso-ink);
+  padding: 0 18px;
+  font-size: 0.855rem;
+  border-radius: 2px;
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--riso-field-muted);
+}
+
+.cmd-input:focus {
+  box-shadow: 0 0 0 2px var(--riso-ink);
+}
+
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  background: var(--riso-ink);
+  color: var(--riso-field);
+  border: none;
+  font-weight: 700;
+  font-size: 0.855rem;
+  /* الشطف بنسبة من الارتفاع — نفس هوية بقية الأزرار المكتوبة */
+  clip-path: polygon(
+    calc(var(--cut-btn) * 1.2) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn) * 1.2),
+    calc(100% - var(--cut-btn) * 1.2) 100%,
+    0 100%,
+    0 calc(var(--cut-btn) * 1.2)
+  );
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  white-space: nowrap;
+}
+
+.cmd-btn:hover:not(:disabled) {
+  background: var(--riso-ink-hover);
+}
+
+/* المعطّل وحده يمنع النقر — لا مؤشر منع على زرٍّ يعمل */
+.cmd-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cmd-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── التذييل: شريط حبر داكن يقرأ الحالة + العينات السريعة ── */
+.hero-foot {
+  margin-top: auto;
+  width: calc(100% + var(--space-xl) * 2);
+  margin-inline: calc(var(--space-xl) * -1);
+  margin-bottom: -22px;
+  background: var(--riso-ink);
+  padding: 16px var(--space-xl) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--riso-foot-text);
+}
+
+.status .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--riso-ok);
+  margin-inline-end: 6px;
+}
+
+/* النائبات داخل البطل تحت شريط الأمر مباشرة (لا أسفل الصفحة — طلب المالك) */
+.hero .dl-result {
+  width: min(100%, 720px);
+  margin-top: var(--space-sm);
+}
+
+.hero .dl-result:empty {
+  display: none;
+}
+
+/* ═══ حركة التفعيل عند اللصق (طلب المالك 2026-10-28) ═══
+   الشريط المائل يستوي ويصعد إلى الأعلى، ومعه العنوان والوصف والحقل
+   يصعدون بتدرّج زمني، والشعار يستصغر ويتقدّم ليجلس على الشريط —
+   transform/top فقط = سلسة في الاتجاهين وعند الإفراغ بلا قطع للبرنامج. */
+.hero-slab {
+  transition:
+    top 620ms cubic-bezier(0.33, 1, 0.68, 1),
+    height 620ms cubic-bezier(0.33, 1, 0.68, 1),
+    transform 620ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.hero.has-url .hero-slab {
+  top: 2%;
+  height: 168px;
+  transform: rotate(0deg);
+}
+
+.hero-lock-wrap,
+.hero-title,
+.hero-sub,
+.cmd {
+  transition: transform 620ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* عند اللصق يكبر الشعار 25% (لا يصغر) فيصعد الشريط خلفه بحركة أوضح
+   (طلب المالك 2026-11-06)، وtransform-origin في الوسط ليبقى في مكانه. */
+.hero.has-url .hero-lock-wrap {
+  transform: translateY(-2px) scale(1.25);
+  transform-origin: 50% 50%;
+  transition-delay: 40ms;
+}
+
+.hero.has-url .hero-title,
+.hero.has-url .hero-sub {
+  transform: translateY(-16px);
+}
+
+.hero.has-url .hero-title {
+  transition-delay: 60ms;
+}
+
+.hero.has-url .hero-sub {
+  transition-delay: 100ms;
+}
+
+.hero.has-url .cmd {
+  transform: translateY(-12px);
+  transition-delay: 140ms;
+}
+
+/* ═══ خيط التحليل المتوهّج — بديل كلمة «جارٍ التحليل» (طلب المالك) ═══
+   خط سماوي يدور حول حدّ شريط الأمر أثناء تحليل الرابط، ويختفي بمجرد
+   فتح نافذة التحميلات (سمة is-busy يرفعها home). */
+@property --du-ring {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes du-ring-spin {
+  to {
+    --du-ring: 360deg;
+  }
+}
+
+.cmd.is-busy::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--du-ring),
+    transparent 0 60%,
+    var(--riso-slab) 80%,
+    color-mix(in srgb, var(--riso-slab) 55%, white) 89%,
+    transparent 97%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--riso-slab) 75%, transparent));
+  animation: du-ring-spin 1.2s linear infinite;
+  pointer-events: none;
+}

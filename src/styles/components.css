@@ -1,0 +1,302 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — مكونات مشتركة
+   ⚠️ الألوان كلها من tokens.css (--riso-* / --brand-* / --accent-*).
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ── شريط التقدّم «أسطوانة الحبر» — هيئة تليق بالريزوغراف:
+   منطقة غير محمّلة رمادية صلبة (بلا نقاط — طلب المالك)، ملء حبري
+   بحبيبات مائلة متحركة وحافّة أمامية مائلة بنفس الميلان، شارة نسبة
+   مسجّلة بأرقام أحادية جدولية + حجم الملف. ── */
+.bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bar {
+  position: relative;
+  height: 14px;
+  direction: ltr; /* النمو يسار→يمين في اللغتين = نفس اتجاه انتقال الحبيبات */
+  background-color: var(--bg-elevated); /* رمادي صدل بدل النقاط */
+  border: 1px solid color-mix(in srgb, var(--riso-slab) 45%, transparent);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  overflow: hidden;
+}
+
+.bar i {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--riso-paper);
+  /* رأس الحبر قطع هندسي مطابق لحافة نهاية الشريط (رسم المالك 2026-11-06):
+     عمودي من الأعلى حتى منتصف الارتفاع، ثم 45° إلى أسفل-اليسار (6px على 6px).
+     المثلث العلوي الأيمن الزائد — الواقع يمين الخط العمودي — محذوف تماماً. */
+  clip-path: polygon(0 0, 100% 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
+  transition: width 220ms ease-out;
+}
+
+/* الاكتمال (100%): تُرفع الحافّة المائلة حتى يمتلئ الحبر إلى آخر بكعة
+   (طلب المالك: الشريط لا يملئ آخره عند 100%) */
+.bar i.is-full {
+  /* عند 100% يُرفع القصّ ليمتلئ آخر بكعة في الشريط تماماً */
+  clip-path: none;
+  /* مكتمل 100%: الحبر أزرق صلب — بلا حبيبات متحركة
+     (طلب المالك 2026-11-04: «يصبح كله بلون أزرق بدل مخطط ويتحرك») */
+  background: var(--riso-slab);
+}
+
+.bar i.is-full::after {
+  content: none;
+  animation: none;
+}
+
+/* حُذفت «الحافّة السماوية» الزرقاء المائلة عند رأس الحبر
+   (طلب المالك 2026-11-06: قطعة زرقاء مائلة تبدو خطأً في الرسم). */
+
+/* حبيبات مائلة تدور داخل الحبر = دوران الأسطوانة */
+.bar i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -28.28px;
+  width: calc(100% + 56.56px);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--riso-ink) 26%, transparent) 7px 14px
+  );
+  animation: bar-ink-roll 1.1s linear infinite;
+}
+
+@keyframes bar-ink-roll {
+  to {
+    transform: translateX(19.8px); /* = دورة كاملة (14px × √2) بلا قفزة */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar i,
+  .bar i::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* قصّ بلا نسبة (yt-dlp لا يطبع نسبته): شريط حيّ ينزلق بدل جمود الصفر
+   حتى وصول 100% — طلب المالك 2026-11-02. */
+.bar.is-unknown i {
+  width: 40%;
+  animation: bar-sweep 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes bar-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+/* صف الأرقام: شارة نسبة + حجم + وصف — اتجاه ثابت LTR لأنها أرقام ووحدات */
+.bar-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+  font-family: var(--font-mono);
+}
+
+.bar-pct {
+  min-width: 54px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--riso-ink);
+  background: var(--riso-slab);
+  padding: 2px 8px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.bar-meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* خانة بلا قيمة (سرعة/ETA/تقطيع غير معروفة) تُخفى بدل شرطة «—» بلا معنى */
+.bar-meta:empty {
+  display: none;
+}
+
+.bar-lbl {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* شريط التقطيعات نمط IDM: خانات الأجزاء تحت الحبر — ملء سماوي للمنجز،
+   فواصل وردية بين الخانات (بحث segmentation.html: أزرق/وردي/متبقٍّ أبيض) */
+.seg-strip {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  direction: ltr;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+}
+
+.seg-strip > i {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-inline-start: 1.5px solid var(--riso-paper);
+}
+
+.seg-strip > i:first-child {
+  border-inline-start: none;
+}
+
+.seg-strip > i::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--seg-fill, 0%);
+  background: var(--riso-slab);
+  transition: width 120ms linear;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  white-space: nowrap;
+}
+
+.pill-ok {
+  color: #052d1c;
+  background: var(--riso-ok);
+  border-color: transparent;
+}
+
+.pill-warn {
+  color: var(--riso-ink);
+  background: color-mix(in srgb, var(--riso-paper) 65%, white);
+  border-color: transparent;
+}
+
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ── شريحة معلومات التحميل: قصّ/تعدد (مشتركة: الرئيسية + نافذة التحميل) ── */
+.meta-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 2px;
+  padding: 2px 8px;
+  direction: ltr;
+  white-space: nowrap;
+  flex: none;
+}
+
+.meta-chip-hot {
+  color: var(--riso-slab);
+  border-color: color-mix(in srgb, var(--riso-slab) 55%, transparent);
+}
+
+/* أيقونات SVG داخل الشارة (مقص/تعدد) — بديل الإيموجي (craft-floor) */
+.meta-chip svg {
+  width: 11px;
+  height: 11px;
+  vertical-align: -1.5px;
+}
+
+/* تسمية بالأيقونة بدل النصّ (نافذة الاختيار: القصّ · حفظ في · الجودة) —
+   النصّ يبقى في تلميح المرور (data-i18n-title) وفي aria-label للقارئ الشاشي. */
+.label-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  /* داخل لوح عمودي لا يمتدّ لعرض اللوح (وأوّله لا مركزه) */
+  width: fit-content;
+  color: var(--text-secondary);
+}
+
+/* أيقونة ثابتة: لا تغيّر لونها عند المرور (طلب المالك 2026-11-07) */
+
+.label-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── شريط ضغط x264 الأصفر — يُرسم تحت شريط التحميل مباشرةً (طلب المالك):
+   مسار رمادي رفيع + حبر أصفر تُقاد نسبته من أحداث ffmpeg، وأرقام أحادية. ── */
+.cbar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  direction: ltr;
+}
+
+.cbar {
+  position: relative;
+  height: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--accent-warning) 38%, transparent);
+  overflow: hidden;
+}
+
+.cbar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-warning) 62%, var(--bg-primary)),
+    var(--accent-warning)
+  );
+  transition: width 220ms ease-out;
+}
+
+.cbar > i.is-err {
+  background: var(--accent-error);
+}
+
+.cbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+}
+
+.cbar-pct {
+  min-width: 40px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-warning);
+}
+
+.cbar-lbl {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

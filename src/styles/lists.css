@@ -1,0 +1,326 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — قوائم العرض: لوح الطابور + السجل + صفوف قائمة التشغيل
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══ لوح الطابور (المرحلة 4) — بطاقات وظائف بقالب الريزوغراف ═══ */
+.queue-panel {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-head h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.qjob {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--riso-paper) 40%, transparent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--riso-slab) 30%, transparent);
+  padding: 12px 16px;
+}
+
+.qjob-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* مصغّر صف الطابور (طلب المالك): نفس صورة نافذة التحميل بمقياس أصغر */
+.qjob-thumb {
+  flex: none;
+  width: 56px;
+  height: 32px;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 2px;
+}
+
+.qjob-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qjob-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qjob-err {
+  color: color-mix(in srgb, var(--accent-error) 85%, var(--text-primary));
+}
+
+.qjob-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.qjob-actions .btn-quiet,
+.qjob-actions .btn-ghost {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+}
+
+/* الأزرار الأيقونية في اللوح تحافظ على مربّعها دون حشو النص */
+.qjob-actions .btn-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.qjob-actions .btn-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* شارة الحالة: الجارية سماوية (انزياح الطباعة) */
+.pill-run {
+  color: var(--riso-ink);
+  background: var(--riso-slab);
+  border-color: transparent;
+}
+
+.pill-err {
+  color: var(--text-on-accent);
+  background: color-mix(in srgb, var(--accent-error) 75%, black);
+  border-color: transparent;
+}
+
+/* ═══ تبويب السجل (المرحلة 4) ═══ */
+.hist-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hist-view h1,
+.hist-view .page-subtitle {
+  margin-bottom: 0;
+}
+
+.hist-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hist-bar .micro {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.hist-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hist-actions .btn-ghost,
+.hist-actions .btn-quiet {
+  padding: 7px 14px;
+  font-size: 0.76rem;
+}
+
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* أزرار الصف (إعادة التحميل · نسخ الرابط) — أصغر من شريط الترويسة */
+.hist-row-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.hist-row-actions .btn-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.hist-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-inline-start: 3px solid var(--accent-success);
+  padding: 10px 14px;
+}
+
+.hist-item.fail {
+  border-inline-start-color: var(--accent-error);
+}
+
+.hist-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hist-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hist-detail {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hist-item.fail .hist-detail {
+  color: color-mix(in srgb, var(--accent-error) 85%, var(--text-primary));
+}
+
+.hist-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* مصغّر بطاقة السجل — من الميتاداتا مباشرة (بلا استخراج — طلب المالك) */
+.hist-thumb {
+  width: 76px;
+  height: 43px;
+  flex: none;
+  align-self: center;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+}
+
+.hist-thumb-ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.hist-thumb-ph svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* هيكل تحميل (Skeleton) — يملأ المساحة لحظة الجلب بلا وميض القائمة */
+.skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+}
+
+.skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text-muted) 22%, transparent),
+    transparent
+  );
+  animation: skel-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes skel-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel::after {
+    animation: none;
+  }
+}
+
+.hist-skel {
+  border-inline-start-color: var(--border-secondary);
+  align-items: center;
+}
+
+.skel-thumb {
+  width: 76px;
+  height: 43px;
+  flex: none;
+}
+
+.skel-line {
+  height: 10px;
+}
+
+/* ═══ بطاقة قائمة التشغيل — اختيار متعدد العناصر (الرئيسية) ═══ */
+.pl-idx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  min-width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pl-dur {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}

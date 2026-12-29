@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — أنماط شريط القصّ (trim strip)
+   مُفكَّك من windows.css بحدود الأسطر (PLAN §9 — حركة بلا سلوك:
+   نفس القواعد بنقلها فقط). شريط مصغّرات + مقابض + مؤشّر + المعاينة العائمة.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── شريط القصّ: مصغّرات الفيديو + مقابض سحب + مؤشّر تشغيل ── */
+.trim-strip {
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-tertiary);
+  padding: 3px;
+}
+
+.trim-cells {
+  position: relative;
+  display: flex;
+  gap: 1px;
+  height: 56px;
+  cursor: crosshair;
+}
+
+/* سحب بزر الفأرة الأوسط = تحريك النافذة المكبّرة (يد قبضة مثل برامج المونتاج) */
+.trim-cells.is-panning {
+  cursor: grabbing;
+}
+
+.trim-cell {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--bg-tertiary);
+  background-size: cover;
+  background-position: center;
+}
+
+/* وميض انتظار على الشريط: يظهر فور الضغط على المقطع ولا ينتظر استخراج
+   الرابط والإطارات. يُزال لحظة وصولها، ويُعطّل مع تقليل الحركة. */
+.trim-cells.is-loading .trim-cell {
+  background-image: linear-gradient(
+    100deg,
+    transparent 18%,
+    color-mix(in srgb, var(--text-muted) 22%, transparent) 50%,
+    transparent 82%
+  );
+  background-size: 240% 100%;
+  animation: trim-shimmer 1.15s linear infinite;
+}
+
+@keyframes trim-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trim-cells.is-loading .trim-cell {
+    animation: none;
+  }
+}
+
+.trim-dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: color-mix(in srgb, var(--bg-primary) 68%, transparent);
+  pointer-events: none;
+}
+
+.trim-dim[data-dim="e"] {
+  left: auto;
+  right: 0;
+}
+
+.trim-handle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 11px;
+  transform: translateX(-50%);
+  background: var(--riso-paper);
+  border: 1px solid var(--riso-ink);
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 2;
+}
+
+.trim-handle::after {
+  content: "";
+  position: absolute;
+  inset: 3px 4px;
+  border-inline: 1px solid color-mix(in srgb, var(--riso-ink) 60%, transparent);
+}
+
+.trim-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--riso-slab);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--riso-slab) 70%, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── معاينة عائمة فوق الشريط: إطار أقرب وقت + توقيت — تتبع المؤشّر أثناء السحب ── */
+.trim-pop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  display: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.trim-pop.on {
+  display: block;
+}
+
+.trim-pop::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--bg-elevated);
+}
+
+.trim-pop-thumb {
+  display: block;
+  width: 112px;
+  height: 63px;
+  border: 1px solid var(--border-secondary);
+  background: var(--surface-solid-dark) center/cover no-repeat;
+  box-shadow: var(--shadow-lg);
+}
+
+.trim-pop-time {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ── شريط التوقيتات أسفل المقطع: زرّا أيقونات على اليسار **بارتفاع الشريط
+   نفسه** مع تسمية عند المرور، ثم ثلاث أقسام متساوية (بداية · طول · نهاية)
+   — طلب المالك 2026-10-30. ── */
+.trim-bar {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-secondary);
+}
+
+.trim-tools {
+  display: flex;
+  flex: none;
+  border-inline-end: 1px solid var(--border-primary);
+}
+
+.trim-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-inline-end: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.trim-icon:last-child {
+  border-inline-end: 0;
+}
+
+.trim-icon:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.trim-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* تسمية الزوم (‎1×‎ = كامل المدة): زر يُرجع النطاق الكامل عند النقر — طلب
+   المالك 2026-11-04 (الفيديوهات الطويلة تحتاج تدريجاً أدق من ثانية/بكسل). */
+.trim-icon.trim-zoom {
+  width: auto;
+  padding: 0 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.trim-icon.trim-zoom.is-zoomed {
+  color: var(--brand-icon-warm);
+}
+
+.trim-times {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.trim-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--brand-icon-warm); /* برتقالي = لون مقابض الخطوط */
+}
+
+.trim-time + .trim-time {
+  border-inline-start: 1px solid var(--border-primary);
+}
+
+.trim-time-len {
+  font-weight: 600;
+}
+
+/* خانة رقم واحدة: تُحدَّد وتُعدَّل وحدها بلا محو الحقل (طلب المالك 2026-11-11) */
+.tdigit {
+  min-width: 0.62em;
+  padding: 1px 0;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border-radius: 3px;
+  cursor: text;
+}
+
+.tdigit:hover {
+  background: var(--bg-tertiary);
+}
+
+.tdigit:focus-visible,
+.tdigit.sel {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  outline: none;
+}
+
+.tsep {
+  padding: 0 1px;
+  opacity: 0.75;
+}
+
+/* ── أرقام القصاصات: قصّة واحدة افتراضياً، و‎+‎ تضيف أخرى (يمين الفأرة يحذف) ── */
+.trim-panel .trim-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trim-cuts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trim-cut {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  font: 600 0.68rem/1 var(--font-mono);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.trim-cut:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.trim-cut.on {
+  color: var(--text-on-accent);
+  background: var(--accent-action);
+  border-color: var(--accent-action);
+}
+
+.trim-cut-add {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px dashed var(--border-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.trim-cut-add:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.trim-cut-add svg {
+  width: 12px;
+  height: 12px;
+}

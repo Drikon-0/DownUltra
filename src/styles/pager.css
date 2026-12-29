@@ -1,0 +1,84 @@
+/* ترقيم قائمة المقاطع (طلب المالك 2026-11-06): زرّا يمين/يسار + رقم الصفحة
+   + منسدلة عدد المقاطع في الصفحة (10/20/50/100).
+   ملف مستقل لأن picker.css عند حدّ الأسطر (AGENTS.md §3). */
+
+.pick-pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 2px 4px;
+}
+
+.pick-pg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.pick-pg:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-secondary);
+}
+
+.pick-pg:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pick-pg svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* السهمان يتبعان اتجاه الواجهة: في RTL «السابق» إلى اليمين */
+[dir="rtl"] .pick-pg svg {
+  transform: rotate(180deg);
+}
+
+/* رقم الصفحة: بين الزرّين، بعرض ثابت فلا يرجف مع تغيّر الأرقام */
+.pick-pg-n {
+  min-width: 52px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* منسدلة حجم الصفحة: صغيرة وأنيقة في طرف الصفّ */
+.pick-pg-size {
+  flex: none;
+  margin-inline-start: auto;
+  height: 26px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--surface-2, var(--bg-secondary));
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* زر تحديد الصفحة الظاهرة: بجانب منسدلة الحجم مباشرة (طلب المالك 2026-11-07) */
+.pick-sel {
+  display: inline-flex;
+  flex: none;
+}
+
+/* الصفوف خارج الصفحة تُخفى فعلياً (`display:flex` في picker.css يتغلّب على [hidden]) */
+.pick-clips .pick-clip[hidden] {
+  display: none;
+}

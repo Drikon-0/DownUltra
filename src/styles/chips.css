@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════════════════════
+   رقاقات الجودة المشتركة (كانت في panels.css — تفكيك §9 لحدود الأسطر).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── سطر الجودات (طلب المالك 2026-10-30): سطر واحد لا ينكسر — العنوان
+   ثم رقاقات السلّم (قابلة للتمرير أفقياً عند الضيق) ثم زر التحميل. ── */
+.qrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qrow > .label-icon {
+  flex: none;
+}
+
+.qchips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding-block: 2px;
+  scrollbar-width: thin;
+}
+
+/* رقاقة جودة: مونو مشطوفة — رمادي = خارج سلّم الفيديو · أخضر = متاحة ·
+   أزرق = المختارة (طلب المالك: تلوين الحالة الثلاثي).
+   ملاحظة الحدود: clip-path يقصّ الـborder عند الزاويتين المائلتين فيبقى المحيط
+   ناقصاً (طلب المالك 2026-11-07: «يجب أن يكون محيطاً كاملاً»).
+   الحل: جسم الرقاقة = لون الخط، وطبقة داخلية بلون الملء بإزاحة 1.5px فتكتمل
+   الحلقة على الأضلاع المائلة أيضاً (‎::before‎ بـz-index:-1 تحت النص). */
+.qchip {
+  --qc-fill: var(--bg-secondary);
+  --qc-line: var(--border-primary);
+  position: relative;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  /* +1.5px بدل حدّ 1.5px المحذوف: نفس المقاس الخارجي بالضبط */
+  padding: 7.5px 12.5px;
+  background: var(--qc-line);
+  border: 0;
+  color: var(--text-muted);
+  white-space: nowrap;
+  clip-path: polygon(
+    var(--cut-btn) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn)),
+    calc(100% - var(--cut-btn)) 100%,
+    0 100%,
+    0 var(--cut-btn)
+  );
+  cursor: default;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.qchip::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--qc-fill);
+  /* قصّة داخلية أصغر بـ1px ليبقى سُمك الحلقة متساوياً على القطر */
+  clip-path: polygon(
+    calc(var(--cut-btn) - 1px) 0,
+    100% 0,
+    100% calc(100% - var(--cut-btn) + 1px),
+    calc(100% - var(--cut-btn) + 1px) 100%,
+    0 100%,
+    0 calc(var(--cut-btn) - 1px)
+  );
+  transition: background var(--transition-fast);
+}
+
+/* أخضر = صيغة مكتشفة فعلاً في هذا الفيديو (متاحة للنقر) */
+.qchip.avail {
+  --qc-fill: color-mix(in srgb, var(--accent-success) 12%, var(--bg-secondary));
+  --qc-line: color-mix(in srgb, var(--accent-success) 55%, transparent);
+  color: color-mix(in srgb, var(--accent-success) 82%, var(--text-primary));
+  cursor: pointer;
+}
+
+.qchip.avail:hover:not(.on) {
+  --qc-line: var(--accent-success);
+  color: var(--accent-success);
+}
+
+/* أزرق = الاختيار الحالي (يظل ظاهراً فوق حالة التوفّر) */
+.qchip.on {
+  --qc-fill: var(--accent-action);
+  --qc-line: var(--accent-action);
+  color: var(--text-on-accent);
+  filter: drop-shadow(2px 2px 0 color-mix(in srgb, var(--accent-action) 45%, transparent));
+}
+
+.qchip:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+

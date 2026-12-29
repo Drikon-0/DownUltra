@@ -1,0 +1,294 @@
+/* ═══════════════════════════════════════════════════════════════
+   مشغّل البلاي ليست — درج الإعدادات المنزلق على اليمين (setpanel.ts):
+   قائمة طويلة قابلة للتمرير، حقول الطبقات والألوان، وشفافية الإطار.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── درج الإعدادات (زر الترس): قائمة طويلة تنزلق من يمين المشغّل ──
+   مطلقة داخل `.plx` فتأخذ ارتفاع الواجهة كله (بما فيه المسرح)، وقائمتها
+   تُمرَّر بالسكرول. لا تزيد حجم البطاقة ولا نافذة Tauri. */
+/* الدرج خارج المشغّل: يأخذ مساحة **يمين** البطاقة (خارج البطاقة لا فوقها)،
+   و`.plx` يتّسع لها فتتّسع نافذة Tauri في `win.ts` بلا أي تغيير في البطاقة. */
+.plx > .plx-set {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  width: 340px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(18px);
+  opacity: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg-secondary) calc(var(--plx-alpha, 1) * 100%), transparent);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: -18px 0 44px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.plx[data-set="1"] > .plx-set {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* مساحة الدرج (32px فجوة + 340px قائمة) تُضاف إلى عرض الواجهة */
+body[data-win="player"] .plx[data-set="1"]:not([data-full="1"]) {
+  width: calc(var(--plx-w, 540px) + 372px);
+}
+
+/* ملء الشاشة: الدرج فوق الفيديو عند الحافة اليمنى */
+.plx[data-full="1"] > .plx-set {
+  left: auto;
+  right: 0;
+  width: min(360px, 92vw);
+}
+
+.plx-auto {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  border: 1px solid var(--border-secondary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.plx-auto.on {
+  color: #0b0b0f;
+  background: linear-gradient(135deg, var(--brand-ultra), var(--brand-down));
+  border-color: transparent;
+  /* الهالة تنبض مع الكيك: دليل مرئي أن التلقائي يعدّل الآن */
+  box-shadow: 0 0 calc(12px + var(--plx-bass, 0) * 16px)
+    color-mix(in srgb, var(--brand-ultra) 55%, transparent);
+}
+
+/* شرائح قسم الالتقاط التي يقودها التلقائي الآن: القيمة والعمود بالأخضر */
+.plx-v.live {
+  color: #4ade80;
+}
+
+.plx-rng.live {
+  accent-color: #4ade80;
+}
+
+.plx-set-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 6px 7px 12px;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.plx-set-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.plx-set-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand-ultra) 45%, transparent) transparent;
+}
+
+.plx-set-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.plx-set-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand-ultra) 40%, transparent);
+  border-radius: 4px;
+}
+
+.plx-set-group {
+  margin: 8px 0 0;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-ultra);
+  opacity: 0.85;
+}
+
+.plx-fld {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* إعداد لا يعمل في التخطيط الحالي: يبقى مرئياً لكن مخفَّتاً ومعطّلاً */
+.plx-fld.na {
+  opacity: 0.42;
+}
+
+.plx-fld.na .plx-rng,
+.plx-fld.na .plx-select {
+  cursor: not-allowed;
+}
+
+.plx-fld-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.64rem;
+  color: var(--text-secondary);
+}
+
+.plx-v,
+.plx-alpha-val,
+.plx-scale-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-ultra);
+}
+
+.plx-rng {
+  width: 100%;
+  accent-color: var(--brand-ultra);
+  cursor: pointer;
+}
+
+.plx-select {
+  width: 100%;
+  padding: 4px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.plx-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.64rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.plx-chk input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--brand-ultra);
+  cursor: pointer;
+}
+
+.plx-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+.plx-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plx-layer-row .plx-select {
+  flex: 1;
+}
+
+.plx-color {
+  flex: none;
+  width: 34px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-secondary);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plx-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  border: 1px solid var(--border-secondary);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.plx-reset:hover {
+  color: var(--text-primary);
+}
+
+.plx-reset svg {
+  width: 13px;
+  height: 13px;
+}
+
+.plx-alpha-val {
+  font-family: var(--font-mono);
+  color: var(--brand-ultra);
+}
+
+.plx-alpha {
+  width: 100%;
+  accent-color: var(--brand-ultra);
+}
+
+.plx-settings.on {
+  color: var(--brand-ultra);
+  background: color-mix(in srgb, var(--brand-ultra) 14%, transparent);
+}
+
+/* شفافية الخلفية: السطح الداخلي والإطار معاً يشفّان. كان الإطار (تدرّج
+   البطاقة) معتماً تماماً فيبقى الشريط ثابتاً ولا يُرى أثر للشفافية. */
+body[data-win="player"] .plx-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand-down) calc(var(--plx-alpha, 1) * 100%), transparent),
+    color-mix(in srgb, var(--brand-ultra) calc(var(--plx-alpha, 1) * 100%), transparent) 55%,
+    color-mix(in srgb, var(--brand-down) calc(var(--plx-alpha, 1) * 100%), transparent)
+  );
+}
+
+body[data-win="player"] .plx-card::before {
+  background: color-mix(
+    in srgb,
+    var(--bg-secondary) calc(var(--plx-alpha, 1) * 100%),
+    transparent
+  );
+}

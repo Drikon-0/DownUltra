@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════════════
+   مشغّل البلاي ليست — جزء الوسائط: نافذة الفيديو المنزلقة فوق البطاقة
+   والقرص الدوّار الذي يعرض غلاف المقطع (يتوقّف دورانُه عند الإيقاف).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── نافذة الفيديو: تنزلق من داخل البطاقة وتُطوى فتصير صوتاً ── */
+.plx-video {
+  position: relative;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  background: #000;
+  transition:
+    height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease,
+    margin-bottom 280ms ease;
+}
+
+.plx[data-stage="video"] .plx-video,
+.plx[data-stage="disc"] .plx-video {
+  height: 296px;
+  opacity: 1;
+  margin-bottom: 8px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+/* وضع القرص: نفس المسرح بخلفية قرص داكنة والفيديو مخفي لا يُفكّ */
+.plx[data-stage="disc"] .plx-video {
+  background: radial-gradient(circle at 50% 42%, #181822 0%, #0a0a0f 68%, #050507 100%);
+}
+
+.plx[data-stage="disc"] .plx-media {
+  visibility: hidden;
+}
+
+.plx-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  cursor: pointer;
+}
+
+.plx-vclose {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 26px;
+  height: 26px;
+  color: var(--text-primary);
+  background: color-mix(in srgb, #000 55%, transparent);
+  border-radius: 50%;
+}
+
+.plx-vclose:hover {
+  background: color-mix(in srgb, #000 80%, transparent);
+}
+
+.plx-vclose svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── القرص الدوّار: غلاف المقطع ── */
+.plx-disc {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  padding: 0;
+  background: conic-gradient(
+    from 30deg,
+    var(--brand-down),
+    var(--brand-ultra),
+    var(--brand-down)
+  );
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.plx-disc:hover {
+  transform: scale(1.04);
+}
+
+.plx-disc::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+}
+
+.plx-cover {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border-radius: 50%;
+  object-fit: cover;
+  animation: plx-spin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.plx-cover[hidden] {
+  display: none;
+}
+
+.plx[data-playing="1"] .plx-cover {
+  animation-play-state: running;
+}
+
+.plx-cover-fb {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.plx-cover-fb[hidden] {
+  display: none;
+}
+
+.plx-cover-fb svg {
+  width: 18px;
+  height: 18px;
+}
+
+.plx-disc-ov {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, #000 45%, transparent);
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.plx[data-playing="0"] .plx-disc-ov {
+  opacity: 0.85;
+}
+
+.plx-disc:hover .plx-disc-ov {
+  opacity: 1;
+}
+
+.plx-disc-ov svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes plx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plx-video,
+  .plx-disc,
+  .plx-cover {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ── نافذة المشغّل المستقلة (Tauri): الشفافية هي شكل البطاقة نفسها ──
+   الإطار بلا زخرفة ولا خلفية، فما تراه هو البطاقة وحدها. */
+[data-win="player"] {
+  background: transparent;
+  overflow: hidden;
+}
+
+body[data-win="player"] .plx {
+  position: relative;
+  inset: auto;
+  width: 540px;
+  padding: 10px;
+}
+
+/* السطح معتم هنا: لا محتوى خلف النافذة الشفّافة ليُضبَّب */
+body[data-win="player"] .plx-card::before {
+  background: var(--bg-secondary);
+  backdrop-filter: none;
+}
+
+body[data-win="player"] .plx[data-mini="1"] {
+  transform: scale(0.94);
+  transform-origin: 50% 100%;
+}
+
+/* ── ملء الشاشة: الفيديو وحده يغطّي الشاشة، والبطاقة تختفي ── */
+.plx-vfull {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 7px;
+  width: 26px;
+  height: 26px;
+  color: var(--text-primary);
+  background: color-mix(in srgb, #000 55%, transparent);
+  border-radius: 50%;
+}
+
+.plx-vfull:hover {
+  background: color-mix(in srgb, #000 80%, transparent);
+}
+
+.plx-vfull svg {
+  width: 14px;
+  height: 14px;
+}
+
+.plx-full-off,
+.plx[data-full="1"] .plx-full-on {
+  display: none;
+}
+
+.plx[data-full="1"] .plx-full-off {
+  display: inline-flex;
+}
+
+body[data-win="player"] .plx[data-full="1"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+}
+
+body[data-win="player"] .plx[data-full="1"] .plx-main {
+  width: 100%;
+  height: 100%;
+}
+
+.plx[data-full="1"] .plx-video {
+  flex: 1;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  clip-path: none;
+}
+
+.plx[data-full="1"] .plx-card {
+  display: none;
+}

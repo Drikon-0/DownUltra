@@ -1,0 +1,339 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra — نافذة التحميل المنبثقة (dlw) + شارة التحذير
+   ⚠️ الألوان من tokens.css فقط. الحد: ≤400 سطر (AGENTS.md §3).
+   نافذة الاختيار انتقلت إلى picker.css (تفكيك §9 — نقل بلا تغيير سلوك).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══ نافذة التحميل المنبثقة المنعزلة لكل مقطع (نمط IDM) ═══
+   تُقاس على قدر محتواها بعد كل رسم (fitWindowSoon). */
+.dlw {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background: var(--bg-primary);
+}
+
+.dlw-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* مصغّر التحميل من الميتاداتا — صورة صغيرة بجانب شارة الحالة لكل نافذة */
+.dlw-thumb {
+  flex: none;
+  width: 64px;
+  height: 36px;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 2px;
+}
+
+/* شارة النشاط الجاري (قصّ/ضغط/معالجة): أثقل من الشرائح الأخرى */
+.meta-chip-act {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  font-weight: 700;
+}
+
+/* ═══ اسم الفيديو: سطر مستقلّ أسفل شريط الحالة ═══
+   اسم طويل يتمرّر بدل أن يُقصّ؛ الاتجاه يتبع لغة بداية الاسم
+   (عربي ⇒ يمين→يسار · غيره ⇒ يسار→يمين). اسم قصير = بلا حركة. */
+.dlw-name {
+  overflow: hidden;
+  padding: 5px 2px;
+  border-block: 1px solid var(--border-secondary);
+  mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dlw-name-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  /* الافتراضي: العربي يتحرّك يمين→يسار (يفتح بقيّة الاسم على يساره) */
+  animation: dlw-tick-right var(--dur, 14s) linear infinite;
+}
+
+/* كل نسخة تحمل فراغها: ‎-50%‎ = نسخة واحدة بالضبط (حلقة بلا فجوة) */
+.dlw-name-track > span {
+  padding-inline-end: 3rem;
+  white-space: nowrap;
+}
+
+/* العربي: المحتوى يتقدّم لليمين ⇒ يُكشف ما بعد بدايته (ترتيب قراءة سليم) */
+.dlw-name-track[data-dir="rtl"] {
+  animation-name: dlw-tick-right;
+}
+
+/* غيره: المحتوى يتقدّم لليسار ⇒ يُكشف ما بعد بدايته */
+.dlw-name-track[data-dir="ltr"] {
+  animation-name: dlw-tick-left;
+}
+
+/* كل نسخة تُرسم باتجاه لغتها — يمنع انعكاس الكلمات المختلطة */
+.dlw-name-track > span {
+  unicode-bidi: plaintext;
+}
+
+.dlw-name.is-fit .dlw-name-track {
+  animation: none;
+}
+
+.dlw-name.is-fit .dlw-name-dup {
+  display: none;
+}
+
+.dlw-name:hover .dlw-name-track {
+  animation-play-state: paused;
+}
+
+/* يمين→يسار: المحتوى يزحف يساراً */
+@keyframes dlw-tick-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* يسار→يمين: المحتوى يزحف يميناً */
+@keyframes dlw-tick-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlw-name-track { animation: none !important; }
+}
+
+/* ═══ أزرار إيقاف/إلغاء أيقونية (Lucide) في تذييل النافذة ═══ */
+.dlw-ico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.dlw-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.dlw-ico:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border-color: var(--border-primary);
+}
+
+/* الإلغاء: أحمر عند المرور فقط (لا لون تحذيري دائم) */
+.dlw-ico.is-danger:hover {
+  color: #fff;
+  background: var(--accent-error);
+  border-color: var(--accent-error);
+}
+
+.dlw-idle {
+  font-size: 0.8rem;
+  padding: 10px 14px;
+}
+
+
+/* مربع اختيار الضغط لكل مهمة */
+.dlw-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* صفّ الضغط: المربع في اليمين والمحرّك CPU/GPU/auto بجانبه */
+.dlw-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dlw-engine {
+  display: inline-flex;
+  border: 1px solid var(--border-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dlw-eng {
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-tertiary, var(--text-secondary));
+  background: var(--bg-tertiary);
+  border: 0;
+  cursor: pointer;
+}
+
+.dlw-eng + .dlw-eng {
+  border-inline-start: 1px solid var(--border-secondary);
+}
+
+.dlw-eng.on {
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  font-weight: 700;
+}
+
+.dlw-eng:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* "compress" قبل المربع: تسمية الفعل ثم اسم المشفّر x264 */
+.dlw-check-verb {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.dlw-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dlw-check input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* زر أيقونة مربّع (مثلث الإخفاء إلى السشبة) */
+.btn-icon {
+  padding: 5px 8px;
+  line-height: 0;
+}
+
+.btn-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dlw-foot {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* أزرار تذييل نافذة التحميل بنقاس واحد (رمادي وبرتقالي بنفس الارتفاع) */
+.dlw-foot .btn-quiet,
+.dlw-foot .btn-ghost,
+.dlw-foot .btn-primary {
+  padding: 7px 14px;
+  font-size: 0.78rem;
+}
+
+/* بطاقة الاكتمال: اسم الملف + حجمه ثم المسار الكامل (حوار IDM) */
+.dlw-done {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-secondary);
+}
+
+.dlw-done-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dlw-done-name .micro {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ── شارة تحذير الحالة (تنبيه حقيقي فقط — بلا نص «جاهز») ── */
+.status.status-warn .dot {
+  background: var(--accent-warning);
+}
+
+/* ═══ شريط النافذة المخصّص (إطار النظام مخفي في نوافذ dl-*) ═══
+   سحب من الشريط + مثلث السشبة + تصغير/تكبير/غلق بنفس ترتيب أنظمة سطح المكتب. */
+.dlw-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -14px -16px 0;
+  padding: 5px 6px 5px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  user-select: none;
+}
+
+.dlw-bar-brand {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.dlw-bar-brand-u {
+  color: var(--text-muted);
+}
+
+/* فراغ السحب بين الاسم وأزرار النافذة */
+.dlw-bar-fill {
+  flex: 1;
+  align-self: stretch;
+}
+
+.dlw-wbtn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  line-height: 0;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.dlw-wbtn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.dlw-wbtn.is-close:hover {
+  background: var(--accent-error);
+  color: var(--text-on-accent);
+}
+
+.dlw-wbtn svg {
+  width: 13px;
+  height: 13px;
+}

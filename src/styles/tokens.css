@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════════
+   DownUltra 0.0.1 — Design Tokens
+   المنقول من نظام التصميم الأصلي (style.css v4) + دعم ثيمين.
+   ⚠️ لا تضع ألواناً مضمّنة (hardcoded) في أي ملف آخر — كل شيء هنا.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── الهوية البصرية (ثابتة عبر الثيمات) ── */
+  --brand-down: #ff1744;          /* أحمر "Down" */
+  --brand-ultra: #00b0ff;         /* أزرق "Ultra" */
+  --brand-icon-warm: #ff5338;     /* نصف الشعار الأيسر */
+  --brand-icon-cool: #3da1ff;     /* نصف الشعار الأيمن */
+  --brand-icon-outline: #333129;  /* حدود الشعار */
+
+  /* ── أسطح ملوّنة/عكوسة — تصميم هيرو الشريط (ثابتة عبر الثيمات) ── */
+  --text-on-accent: #ffffff;          /* نص فوق الأسطح الملوّنة */
+  --text-on-accent-soft: #dbe6ff;     /* نص ثانوي فوق الشريط الأزرق */
+  --surface-inverted: #fafafa;        /* سطح فاتح عكسي — حبيبات شريط الأمر */
+  --surface-inverted-fg: #101014;     /* نصه */
+  --surface-inverted-muted: #62626b;  /* placeholder عليه ≥4.5:1 */
+  --surface-solid-dark: #09090b;      /* زر كبسولة داكن فوق أي سطح */
+  --surface-solid-dark-hover: #18181b;
+
+  /* ── ريزوغراف حبران — تصميم العرض الرئيسي المعتمد (ثابت عبر الثيمات) ──
+     مشتق من ألوان الشعار: نصف ‎#ff5338‎ + نصف ‎#3da1ff‎ */
+  --riso-paper: #ff5338;         /* خلفية الحبر البرتقالي */
+  --riso-slab: #3da1ff;          /* الشريط السماوي المائل + انزياح الطباعة */
+  --riso-ink: #17090a;           /* حبر داكن: لوحة الشعار، التذييل، الزر */
+  --riso-ink-hover: #2e1512;     /* تمرير الزر */
+  --riso-ink-soft: #2a1004;      /* نص فرعي فوق البرتقالي ‎≥4.5:1‎ */
+  --riso-field: #faf5ee;         /* حقل الإدخال */
+  --riso-field-muted: #6a5748;   /* placeholder على الحقل ‎≥4.5:1‎ */
+  --riso-foot-text: #cbb9a6;     /* نص التذييل فوق الحبر الداكن ‎≥4.5:1‎ */
+  --riso-foot-chip: #e8d8c8;     /* نص الشرائح */
+  --riso-foot-line: #584636;     /* حد الشرائح */
+  --riso-ok: #4ade80;            /* نقطة الحالة */
+
+  /* ── الخطوط ── */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── المسافات والزوايا والانتقالات ── */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px; /* مشتق من هيئة كبسولة الشعار نفسها */
+
+  /* قصّة زاوية الأزرار المكتوبة: نسبة من ارتفاع الزر لا رقم ثابت —
+     فكل زرّ يحمل نفس شطف تبويب Settings مهما تغيّر مقاسه (طلب المالك 2026-11-07).
+     em تتبع حجم خط الزر، وهو ما يتبع ارتفاعه عبر الحشو. */
+  --cut-btn: 0.6em;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  --sidebar-width: 220px;
+
+  /* ── ألوان مشتركة عبر الثيمات ── */
+  --accent-steam: #1b2838;
+  --accent-steam-light: #66c0f4;
+  --accent-success: #22c55e;
+  --accent-error: #ef4444;
+  --accent-warning: #f59e0b;
+}
+
+/* ── الثيم الداكن (الافتراضي) ── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #09090b;
+  --bg-secondary: #18181b;
+  --bg-tertiary: #27272a;
+  --bg-elevated: #3f3f46;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-action: #1d4ed8;   /* تعبئة الأزرار والتبويب النشط — تباين أبيض ≥4.5:1 */
+  --accent-action-hover: #1e40af;
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border-primary: #27272a;
+  --border-secondary: #3f3f46;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ── الثيم الفاتح ── */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #f4f4f6;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e9e9ee;
+  --bg-elevated: #dcdce3;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-action: #1d4ed8;
+  --accent-action-hover: #1e40af;
+
+  --text-primary: #101014;
+  --text-secondary: #52525c;
+  --text-muted: #8a8a94;
+
+  --border-primary: #e0e0e6;
+  --border-secondary: #c9c9d2;
+
+  --shadow-sm: 0 1px 2px rgba(16, 16, 20, 0.08);
+  --shadow-md: 0 4px 6px rgba(16, 16, 20, 0.1);
+  --shadow-lg: 0 10px 15px rgba(16, 16, 20, 0.14);
+}

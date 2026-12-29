@@ -1,0 +1,26 @@
+{
+  "name": "downultra",
+  "private": true,
+  "version": "0.0.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "icons": "node scripts/generate-icons.mjs",
+    "check:limits": "node scripts/check-limits.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "dashjs": "^5.2.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}
