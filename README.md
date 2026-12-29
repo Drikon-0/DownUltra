@@ -164,8 +164,13 @@ npm run tauri build -- --bundles nsis
 
 ## الترخيص والحقوق
 
-© 2026 **Drikon**. جميع الحقوق محفوظة.
-الكود منشور للاطّلاع والاستخدام الشخصي. لا يُسمح بإعادة النشر التجاري أو إزالة حقوق المطوّر دون إذن كتابي.
+© 2026 **Drikon**. مرخَّص تحت **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
+
+- **مجاني للجميع** — يحق لأي شخص استخدام البرنامج والكود وتعديلهما ومشاركتهما لأي غرض غير تجاري.
+- **غير تجاري** — يُمنع الاستخدام التجاري (بيع البرنامج أو الكود أو الخدمات المبنية عليه) دون إذن كتابي من المطوّر.
+- **الإشعارات** — يجب إبقاء إشعار حقوق النشر ورابط الترخيص مع أي نسخة أو تعديل.
+
+النص الكامل: [LICENSE](LICENSE).
 
 ## إخلاء مسؤولية
 
@@ -190,6 +195,8 @@ npm run tauri build -- --bundles nsis
 ```
 
 **Requirements:** Node.js 20+, Rust (stable, MSVC), Visual Studio Build Tools, WebView2.
+
+**License:** [PolyForm Noncommercial 1.0.0](LICENSE) — free for anyone for noncommercial use. Commercial use requires written permission from Drikon.
 
 © 2026 **Drikon**. All rights reserved.
 
