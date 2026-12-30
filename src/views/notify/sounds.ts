@@ -62,6 +62,10 @@ export function playSound(voice: string, volume: number): void {
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return;
     const ctx = new Ctx();
+    // نافذة الإشعار بلا أي نقرة: أي سياسة تشغيل قد تُبقي السياق معلّقاً.
+    // resume() بعد إنشائه يضمن بدء التشغيل فور السماح به (والنغمات مجدولة
+    // على currentTime، فتبقى في مكانها حتى لو تأخّر البدء).
+    if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
     const master = ctx.createGain();
     // منحنى سمعي: 50% أوضح بكثير من ضعف 25%
     master.gain.value = 0.25 + 0.75 * level;

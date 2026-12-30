@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.0.2-ff1744?style=for-the-badge" alt="v0.0.2">
+  <img src="https://img.shields.io/badge/version-0.0.3-ff1744?style=for-the-badge" alt="v0.0.3">
   <img src="https://img.shields.io/badge/platform-Windows%20x64-00b0ff?style=for-the-badge" alt="Windows x64">
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri 2">
   <img src="https://img.shields.io/badge/Rust-stable-b7410e?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -86,7 +86,7 @@
 
 ## التثبيت
 
-**أسهل طريقة:** نزّل `DownUltra_0.0.2_x64-setup.exe` من [صفحة الإصدارات](https://github.com/Drikon-0/DownUltra/releases/latest).
+**أسهل طريقة:** نزّل `DownUltra_0.0.3_x64-setup.exe` من [صفحة الإصدارات](https://github.com/Drikon-0/DownUltra/releases/latest).
 
 أو ابنِ المثبّت (NSIS · x64 · تثبيت لكل الأجهزة) من المصدر:
 
